@@ -1,7 +1,7 @@
 import type { QuizQuestion } from "./types";
 
 export interface QuizPackageMeta {
-  id: "paket-1" | "paket-2";
+  id: "paket-1" | "paket-2" | "paket-3";
   title: string;
   subtitle: string;
   description: string;
@@ -28,7 +28,16 @@ export const QUIZ_PACKAGES: QuizPackageMeta[] = [
       "Berisi 100 soal unik dari TO 2 Resep UKAI September 2024 Batch 8 dilengkapi 100 soal dari bank soal Tuntas CBT agar total genap 200 soal.",
     durationMinutes: 200,
     totalQuestions: 200,
-    note: "Saat ini tersedia 300 soal unik dari 2 PDF. 100 soal pelengkap pada Paket 2 siap diganti ketika materi PDF tambahan diunggah.",
+    note: "100 soal pelengkap pada Paket 2 siap diganti ketika materi PDF tambahan diunggah.",
+  },
+  {
+    id: "paket-3",
+    title: "Paket 3 — Standar CDOB 2025",
+    subtitle: "60 Soal • PerBPOM No. 20 Tahun 2025",
+    description:
+      "Mencakup 9 materi CDOB: Manajemen Mutu, Organisasi & Personalia, Bangunan & Peralatan, Dokumentasi, Keluhan & Alih Daya, Transportasi, Bahan Obat, Operasional, Inspeksi Diri & CAPA, Produk Rantai Dingin (CCP), serta NPP/OOT.",
+    durationMinutes: 60,
+    totalQuestions: 60,
   },
 ];
 
@@ -38,9 +47,14 @@ export function getQuestionsForPackage(
 ): QuizQuestion[] {
   const tuntas = allQuestions.filter((q) => q.id.startsWith("tuntas-"));
   const resep = allQuestions.filter((q) => q.id.startsWith("resep-"));
+  const cdob = allQuestions.filter((q) => q.id.startsWith("cdob-"));
 
   if (packageId === "paket-1") {
     return tuntas.slice(0, 200);
+  }
+
+  if (packageId === "paket-3") {
+    return cdob.slice(0, 60);
   }
 
   // Paket 2: 100 soal unik Resep UKAI Batch 8 + 100 soal pelengkap Tuntas CBT

@@ -9307,5 +9307,1865 @@
     "correctKey": "E",
     "explanation": "Antihistamin yang tidak memiliki efek samping\nmengantuk yaitu golongan antihistamin generasi 2, yaitu\nloratadine dan Cetirizine.\n*Cetirizine masih memiliki efek sedasi dibandingkan\ndengan Loratadin, sehingga jika pada pilihan jawab\nterdapat keduanya, maka pilih Loratadin.\n(Dipiro 12th Edition)",
     "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-1",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Berdasarkan PerBPOM No. 14 Tahun 2024 dan PerBPOM No. 20 Tahun 2025, kewajiban bagi Penyelenggara Sistem Elektronik (PSE) atau PPMSE yang memfasilitasi distribusi obat secara B to B adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cukup memiliki izin usaha perdagangan elektronik tanpa sertifikat distribusi"
+      },
+      {
+        "key": "B",
+        "text": "Wajib menerapkan CDOB dan memiliki Sertifikat CDOB"
+      },
+      {
+        "key": "C",
+        "text": "Hanya wajib mendaftarkan gudang jika menyimpan obat narkotika"
+      },
+      {
+        "key": "D",
+        "text": "Dibebaskan dari kewajiban audit trail transaksi"
+      },
+      {
+        "key": "E",
+        "text": "Cukup melampirkan surat perjanjian dengan jasa pengiriman ekspedisi"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "PSE/PPMSE Distribusi B to B wajib menerapkan standar CDOB dan memiliki Sertifikat CDOB sesuai PerBPOM No. 14 Tahun 2024 dan PerBPOM No. 20 Tahun 2025.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-2",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Suatu PBF merencanakan perubahan tata letak gudang penyimpanan yang berisiko mengubah data pada izin atau Sertifikat CDOB. Apa tindakan yang wajib dilakukan?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Melaksanakan perubahan terlebih dahulu lalu mencatatnya pada inspeksi diri tahunan"
+      },
+      {
+        "key": "B",
+        "text": "Melaporkan perubahan tersebut kepada BPOM sesuai ketentuan pengendalian perubahan"
+      },
+      {
+        "key": "C",
+        "text": "Cukup meminta persetujuan lisan dari pimpinan perusahaan"
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan seluruh stok obat ke gudang pihak ketiga tanpa pemberitahuan"
+      },
+      {
+        "key": "E",
+        "text": "Mengubah SOP secara sepihak tanpa dokumentasi pengkajian risiko"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Dalam pengendalian perubahan CDOB, setiap perubahan yang berisiko mengubah izin atau Sertifikat CDOB wajib dilaporkan kepada BPOM.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-3",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Urutan piramida dokumentasi sistem mutu dari tingkat tertinggi hingga paling operasional yang benar adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Catatan & Formulir → Prosedur → Manual Mutu → Kebijakan Mutu"
+      },
+      {
+        "key": "B",
+        "text": "Manual Mutu → Kebijakan Mutu → Catatan & Formulir → Prosedur"
+      },
+      {
+        "key": "C",
+        "text": "Kebijakan Mutu → Manual Mutu → Prosedur → Catatan & Formulir"
+      },
+      {
+        "key": "D",
+        "text": "Prosedur → Kebijakan Mutu → Manual Mutu → Catatan & Formulir"
+      },
+      {
+        "key": "E",
+        "text": "Kebijakan Mutu → Prosedur → Manual Mutu → Catatan & Formulir"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Piramida dokumentasi SOP dimulai dari tingkat tertinggi yaitu Kebijakan Mutu → Manual → Prosedur → Catatan & Formulir.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-4",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Ketika Apoteker Penanggung Jawab (APJ) PBF hendak melimpahkan sebagian tugasnya kepada staf yang kompeten, ketentuan pelimpahan tugas secara mandat menurut CDOB adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tanggung jawab hukum sepenuhnya berpindah kepada penerima mandat"
+      },
+      {
+        "key": "B",
+        "text": "Dapat melimpahkan seluruh kewenangan termasuk keputusan akhir obat kembalian"
+      },
+      {
+        "key": "C",
+        "text": "Hanya tugas yang tidak bersifat pengambilan keputusan, dan tanggung jawab tetap pada APJ"
+      },
+      {
+        "key": "D",
+        "text": "Tidak perlu didokumentasikan secara tertulis selama dilakukan di jam kerja"
+      },
+      {
+        "key": "E",
+        "text": "Hanya boleh dilakukan kepada bagian pemasaran atau administrasi keuangan"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Pelimpahan tugas APJ secara mandat hanya mencakup tugas yang tidak bersifat pengambilan keputusan, dan tanggung jawab tetap berada pada APJ.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-5",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Manakah di bawah ini yang merupakan tanggung jawab eksklusif APJ dan tidak dapat dilepaskan dari kewenangannya?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengatur jadwal kebersihan rutin area parkir pengiriman"
+      },
+      {
+        "key": "B",
+        "text": "Mengambil keputusan akhir atas obat kembalian, ditolak, ditarik, atau diduga palsu serta meluluskan obat kembalian ke stok jual"
+      },
+      {
+        "key": "C",
+        "text": "Melakukan pengantaran paket obat ke sarana apotek"
+      },
+      {
+        "key": "D",
+        "text": "Menyusun anggaran promosi penjualan tahunan"
+      },
+      {
+        "key": "E",
+        "text": "Mencatat absensi harian tenaga administrasi gudang"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "APJ bertanggung jawab mengambil keputusan akhir atas obat kembalian, ditolak, ditarik, dan diduga palsu, termasuk meluluskan obat kembalian agar dapat masuk kembali ke stok jual.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-6",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Terkait persyaratan luas bangunan gudang PBF dalam standar CDOB, pernyataan yang paling tepat adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Wajib minimal 500 m² untuk semua kategori PBF"
+      },
+      {
+        "key": "B",
+        "text": "Wajib minimal 250 m² tidak termasuk ruang kantor"
+      },
+      {
+        "key": "C",
+        "text": "Tidak ada persyaratan luas gudang tertentu, selama memadai untuk menjamin keamanan dan mutu obat"
+      },
+      {
+        "key": "D",
+        "text": "Wajib minimal 100 m² khusus untuk penyimpanan bahan obat"
+      },
+      {
+        "key": "E",
+        "text": "Luas gudang harus sama dengan luas total ruang administrasi dan parkir"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Standar CDOB tidak menetapkan angka luas gudang tertentu; yang dipersyaratkan adalah bangunan dan fasilitas harus memadai untuk penyimpanan dan distribusi obat yang baik.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-7",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Berdasarkan butir 3.7 CDOB, bagaimana persyaratan area penyimpanan untuk obat diduga palsu, obat yang ditarik, obat akan dimusnahkan, obat rusak, dan obat kedaluwarsa?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Boleh diletakkan di rak reguler asalkan diberi stiker warna merah"
+      },
+      {
+        "key": "B",
+        "text": "Wajib disimpan di area terpisah dan terkunci dengan akses terbatas"
+      },
+      {
+        "key": "C",
+        "text": "Cukup diletakkan di dekat pintu masuk agar mudah diangkut petugas kebersihan"
+      },
+      {
+        "key": "D",
+        "text": "Boleh dicampur bersama obat kembalian yang sudah diluluskan ke stok jual"
+      },
+      {
+        "key": "E",
+        "text": "Disimpan di ruang kerja APJ tanpa penandaan khusus"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Sesuai butir 3.7 CDOB, obat diduga palsu, ditarik, akan dimusnahkan, rusak, dan kedaluwarsa wajib ditempatkan pada area terpisah dan terkunci.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-8",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Pada sistem komputerisasi yang digunakan dalam distribusi obat, berapa lama data back-up wajib disimpan di lokasi terpisah yang aman beserta ketersediaan audit trail?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Minimal 1 tahun"
+      },
+      {
+        "key": "B",
+        "text": "Minimal 2 tahun"
+      },
+      {
+        "key": "C",
+        "text": "Minimal 3 tahun"
+      },
+      {
+        "key": "D",
+        "text": "Minimal 5 tahun"
+      },
+      {
+        "key": "E",
+        "text": "Minimal 10 tahun"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Back-up data sistem komputerisasi CDOB disimpan di lokasi terpisah dan aman minimal 5 tahun serta wajib disertai audit trail.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-9",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Untuk pemetaan suhu (temperature mapping) area penyimpanan non-CCP (non-cold chain product) merujuk pada WHO TRS 961 Supplement 8, durasi minimal pemetaan suhu yang harus dilakukan adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Minimal 24 jam berturut-turut"
+      },
+      {
+        "key": "B",
+        "text": "Minimal 3 hari berturut-turut"
+      },
+      {
+        "key": "C",
+        "text": "Minimal 7 hari berturut-turut dengan interval menit/jam"
+      },
+      {
+        "key": "D",
+        "text": "Minimal 14 hari pada akhir pekan saja"
+      },
+      {
+        "key": "E",
+        "text": "Minimal 30 hari berturut-turut tanpa interval tetap"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Pemetaan suhu area penyimpanan non-CCP dilakukan minimal 7 hari berturut-turut dengan pencatatan pada interval menit atau jam (mengacu pada WHO TRS 961 Supplement 8).",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-10",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Prinsip ALCOA Plus dalam dokumentasi CDOB butir 4.1 memastikan integritas data. Apa arti huruf 'C' pertama (Contemporaneous) pada prinsip ALCOA?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Catatan dapat disalin ulang kapan saja saat audit berlangsung"
+      },
+      {
+        "key": "B",
+        "text": "Data dicatat tepat pada saat kegiatan dilakukan (real-time)"
+      },
+      {
+        "key": "C",
+        "text": "Dokumen harus dibuat dalam dua bahasa resmi"
+      },
+      {
+        "key": "D",
+        "text": "Seluruh dokumen wajib diketik dengan ukuran huruf seragam"
+      },
+      {
+        "key": "E",
+        "text": "Catatan hanya perlu diverifikasi pada akhir tahun anggaran"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "ALCOA Plus terdiri atas Attributable, Legible, Contemporaneous (dicatat saat kegiatan berlangsung), Original, Accurate, Complete, Consistent, Enduring, Available, dan Traceable.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-11",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Menurut butir 4.5 CDOB PerBPOM No. 20 Tahun 2025, kewajiban dokumentasi tambahan terkait sumber daya manusia yang harus dipelihara secara manual atau elektronik adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Riwayat belanja makan siang karyawan"
+      },
+      {
+        "key": "B",
+        "text": "Dokumentasi kehadiran karyawan"
+      },
+      {
+        "key": "C",
+        "text": "Daftar akun media sosial seluruh staf gudang"
+      },
+      {
+        "key": "D",
+        "text": "Rekapitulasi nilai akademis masa sekolah karyawan"
+      },
+      {
+        "key": "E",
+        "text": "Laporan keuangan pribadi tenaga kefarmasian"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Butir 4.5 CDOB menegaskan kewajiban mendokumentasikan kehadiran karyawan, baik secara manual maupun elektronik.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-12",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Pada pembaruan butir 4.11 CDOB dalam PerBPOM No. 20 Tahun 2025, masa simpan (retensi) dokumen distribusi diubah dari sebelumnya 3 tahun menjadi minimal...",
+    "options": [
+      {
+        "key": "A",
+        "text": "2 tahun"
+      },
+      {
+        "key": "B",
+        "text": "4 tahun"
+      },
+      {
+        "key": "C",
+        "text": "5 tahun"
+      },
+      {
+        "key": "D",
+        "text": "7 tahun"
+      },
+      {
+        "key": "E",
+        "text": "10 tahun"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Retensi penyimpanan dokumen pada butir 4.11 CDOB ditingkatkan dari 3 tahun menjadi 5 tahun.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-13",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Untuk Surat Pesanan (SP) dan faktur reguler yang dibuat secara manual, jumlah rangkap asli minimal yang dipersyaratkan agar arsip fasilitas distribusi tetap terjaga adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 rangkap (hanya diserahkan ke penerima)"
+      },
+      {
+        "key": "B",
+        "text": "Minimal rangkap 2 (1 sebagai arsip)"
+      },
+      {
+        "key": "C",
+        "text": "Minimal rangkap 4 (semua disimpan APJ)"
+      },
+      {
+        "key": "D",
+        "text": "Minimal rangkap 5 dengan stempel basah warna biru"
+      },
+      {
+        "key": "E",
+        "text": "Tidak perlu rangkap karena cukup difoto di ponsel"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "SP/faktur reguler manual wajib dibuat asli minimal rangkap 2, dengan 1 lembar disimpan sebagai arsip.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-14",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Bagaimana ketentuan format pembuatan Prosedur Tetap (Protap/SOP) yang berlaku di fasilitas distribusi obat menurut CDOB?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Boleh ditulis tangan menggunakan pensil agar mudah direvisi"
+      },
+      {
+        "key": "B",
+        "text": "Tidak boleh ditulis tangan dan harus dalam bentuk tercetak/dokumen resmi"
+      },
+      {
+        "key": "C",
+        "text": "Hanya boleh berupa rekaman suara APJ"
+      },
+      {
+        "key": "D",
+        "text": "Cukup disimpan dalam bentuk pesan singkat grup WhatsApp"
+      },
+      {
+        "key": "E",
+        "text": "Tidak memerlukan tanda tangan pengesahan pimpinan"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Protap/SOP tidak boleh ditulis tangan dan harus tersedia dalam bentuk tercetak yang sah serta terkendali.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-15",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Tiga kategori utama keluhan dalam Bab VI CDOB meliputi...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Keluhan harga jual, keluhan kemasan dus luar, dan keluhan waktu kerja staf"
+      },
+      {
+        "key": "B",
+        "text": "Keluhan mutu Obat/Bahan Obat, keamanan Obat (KTD/ESO), dan distribusi"
+      },
+      {
+        "key": "C",
+        "text": "Keluhan iklan, keluhan promosi sales, dan keluhan diskon faktur"
+      },
+      {
+        "key": "D",
+        "text": "Keluhan gudang, keluhan parkir, dan keluhan seragam pengemudi"
+      },
+      {
+        "key": "E",
+        "text": "Keluhan pajak, keluhan BPJS, dan keluhan perizinan daerah"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Bab VI CDOB mengelompokkan keluhan menjadi 3 jenis: keluhan mutu Obat/Bahan Obat, keamanan Obat (KTD/ESO), dan keluhan terkait distribusi.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-16",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Apabila dari evaluasi keluhan ditemukan adanya tren isu mutu atau keamanan obat yang serius, kepada siapa fasilitas distribusi wajib melaporkannya?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hanya kepada apotek pelanggan yang terdampak"
+      },
+      {
+        "key": "B",
+        "text": "Hanya disimpan secara internal tanpa laporan eksternal"
+      },
+      {
+        "key": "C",
+        "text": "Pemegang izin edar/produsen dan BPOM"
+      },
+      {
+        "key": "D",
+        "text": "Asosiasi jasa pengiriman logistik saja"
+      },
+      {
+        "key": "E",
+        "text": "Media massa lokal tanpa verifikasi"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Tren isu mutu atau keamanan obat wajib dilaporkan kepada pemegang izin edar/produsen serta BPOM.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-17",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Sejumlah obat yang sebelumnya hilang akibat pencurian berhasil ditemukan kembali oleh pihak berwenang dalam kondisi kemasan tampak utuh. Apa keputusan yang tepat menurut CDOB?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Langsung dikembalikan ke stok jual dengan harga diskon"
+      },
+      {
+        "key": "B",
+        "text": "Dapat dijual kembali setelah dibersihkan bagian luar kemasannya"
+      },
+      {
+        "key": "C",
+        "text": "Tidak dapat dikembalikan ke stok jual"
+      },
+      {
+        "key": "D",
+        "text": "Disimpan di rak reguler dengan prinsip FIFO"
+      },
+      {
+        "key": "E",
+        "text": "Dialihkan untuk pemberian sampel gratis kepada dokter"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Obat yang sempat hilang karena pencurian lalu ditemukan kembali tidak dapat dikembalikan ke stok jual karena integritas dan rantai penyimpanannya tidak terjamin.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-18",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Berdasarkan klausul 6.22 CDOB, obat kembalian (retur) yang memerlukan persyaratan suhu khusus dilarang untuk dijual kembali, KECUALI...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tanggal kedaluwarsanya masih lebih dari 6 bulan"
+      },
+      {
+        "key": "B",
+        "text": "Dikembalikan oleh apotek langganan yang sudah dikenal baik"
+      },
+      {
+        "key": "C",
+        "text": "Terdapat bukti terdokumentasi penyimpanan dan pemantauan suhu kontinu (mis. data logger dan VVM)"
+      },
+      {
+        "key": "D",
+        "text": "Kemasan luar tidak mengalami penyok atau robek"
+      },
+      {
+        "key": "E",
+        "text": "Hanya melewati perjalanan selama kurang dari 3 jam"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Klausul 6.22 melarang retur produk suhu khusus untuk dijual kembali kecuali tersedia bukti terdokumentasi bahwa produk selalu disimpan dan dipantau pada suhu sesuai secara kontinu (data logger & VVM).",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-19",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Obat kembalian reguler yang telah dievaluasi dan dinyatakan layak jual kembali oleh APJ wajib dimasukkan ke dalam stok jual dengan menerapkan sistem pengeluaran...",
+    "options": [
+      {
+        "key": "A",
+        "text": "LIFO (Last In First Out)"
+      },
+      {
+        "key": "B",
+        "text": "FEFO (First Expired First Out)"
+      },
+      {
+        "key": "C",
+        "text": "Acak sesuai ruang rak yang kosong"
+      },
+      {
+        "key": "D",
+        "text": "Dijual terpisah di luar sistem pencatatan komputer"
+      },
+      {
+        "key": "E",
+        "text": "Ditahan hingga seluruh stok baru habis terjual"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Obat kembalian yang dinyatakan layak jual kembali harus dimasukkan ke stok jual mengikuti prinsip FEFO (First Expired First Out).",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-20",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Ketika ditemukan obat yang diduga palsu di fasilitas distribusi, urutan langkah penanganan yang tepat adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengembalikan segera kepada pemasok agar uang kembali tanpa laporan"
+      },
+      {
+        "key": "B",
+        "text": "Menghentikan distribusi, mengkarantina terpisah/terkunci/berlabel jelas, menyimpan sesuai syarat suhu, dan melapor segera ke BPOM/produsen/pemegang izin edar"
+      },
+      {
+        "key": "C",
+        "text": "Memusnahkan obat pada hari yang sama tanpa dokumentasi BAP"
+      },
+      {
+        "key": "D",
+        "text": "Membiarkannya di rak penjualan sambil menunggu investigasi polisi selesai"
+      },
+      {
+        "key": "E",
+        "text": "Mengirimkan sampel obat tersebut ke seluruh cabang apotek sebagai peringatan"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Obat diduga palsu wajib dihentikan distribusinya, dikarantina secara terpisah/terkunci dengan label jelas, disimpan sesuai persyaratan suhu, dan dilaporkan segera kepada BPOM, produsen, atau pemegang izin edar.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-21",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Dalam Bab VII CDOB mengenai kegiatan alih daya (kontrak), pernyataan yang benar terkait tanggung jawab dan pengujian bahan obat adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tanggung jawab mutu sepenuhnya berpindah ke penerima kontrak"
+      },
+      {
+        "key": "B",
+        "text": "Pemberi kontrak tetap bertanggung jawab penuh; pengujian bahan obat hanya boleh dialihdayakan ke laboratorium tersertifikasi CPOB atau terakreditasi resmi"
+      },
+      {
+        "key": "C",
+        "text": "Penerima kontrak bebas mensubkontrakkan pekerjaan tanpa izin pemberi kontrak"
+      },
+      {
+        "key": "D",
+        "text": "Kontrak melalui PSE/PPMSE tidak memerlukan fitur audit trail"
+      },
+      {
+        "key": "E",
+        "text": "Pemberi kontrak tidak wajib melakukan audit terhadap penerima kontrak"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Dalam kegiatan alih daya, pemberi kontrak tetap bertanggung jawab penuh. Kontrak pengujian bahan obat hanya boleh diberikan ke laboratorium tersertifikasi CPOB/terakreditasi resmi, dan subkontrak wajib izin tertulis serta audit.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-22",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Menurut klausul 7.19–7.21 CDOB, apabila terjadi kehilangan obat selama kegiatan alih daya transportasi dan kontrak dilakukan melalui PSE/PPMSE, tindakan yang wajib dipenuhi adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cukup memotong gaji pengemudi tanpa melapor ke otoritas"
+      },
+      {
+        "key": "B",
+        "text": "Melapor polisi dan pemberi kontrak, melakukan investigasi bersama, melapor ke BPOM; serta kontrak PSE/PPMSE wajib mencantumkan audit trail"
+      },
+      {
+        "key": "C",
+        "text": "Menunggu laporan tahunan untuk mencantumkan kasus kehilangan"
+      },
+      {
+        "key": "D",
+        "text": "Menghapus catatan transaksi elektronik agar stok seimbang"
+      },
+      {
+        "key": "E",
+        "text": "Menyerahkan seluruh keputusan investigasi kepada pihak asuransi saja"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Kehilangan obat pada kegiatan alih daya wajib dilaporkan ke polisi dan pemberi kontrak, dilakukan investigasi bersama, dan dilaporkan ke BPOM. Klausul 7.21 juga mewajibkan pencantuman audit trail pada kontrak PSE/PPMSE.",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-23",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Apabila selama pengiriman obat terjadi kondisi yang tidak diharapkan seperti kecelakaan, pencurian, atau kerusakan kendaraan, berapa batas waktu maksimal untuk melapor kepada fasilitas distribusi dan penerima?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Maksimal 1 jam"
+      },
+      {
+        "key": "B",
+        "text": "Maksimal 12 jam"
+      },
+      {
+        "key": "C",
+        "text": "Maksimal 24 jam"
+      },
+      {
+        "key": "D",
+        "text": "Maksimal 3×24 jam"
+      },
+      {
+        "key": "E",
+        "text": "Maksimal 7 hari kerja"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Kondisi tidak diharapkan selama transportasi (kecelakaan, pencurian, kerusakan kendaraan) wajib dilaporkan ke fasilitas distribusi dan penerima maksimal 24 jam.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-24",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Lama penyimpanan sementara obat di titik transit (hub transportasi) tanpa mengubah kemasan maksimal dibatasi selama...",
+    "options": [
+      {
+        "key": "A",
+        "text": "1× jadwal pemberangkatan berikutnya"
+      },
+      {
+        "key": "B",
+        "text": "2× jadwal pemberangkatan berikutnya"
+      },
+      {
+        "key": "C",
+        "text": "5× jadwal pemberangkatan berikutnya"
+      },
+      {
+        "key": "D",
+        "text": "7 hari kalender"
+      },
+      {
+        "key": "E",
+        "text": "14 hari kalender"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Penyimpanan sementara di hub transportasi dibatasi maksimal 2× jadwal pemberangkatan berikutnya, tanpa mengubah kemasan, serta wajib dilaporkan ke BPOM (tembusan UPT & Dinkes Provinsi) dan dilakukan audit internal.",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-25",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Fasilitas distribusi yang menggunakan hub transportasi wajib melakukan pelaporan kepada BPOM dengan tembusan kepada...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kementerian Perhubungan dan Dinas Pariwisata"
+      },
+      {
+        "key": "B",
+        "text": "UPT BPOM setempat dan Dinas Kesehatan Provinsi"
+      },
+      {
+        "key": "C",
+        "text": "Asosiasi Apotek Nasional saja"
+      },
+      {
+        "key": "D",
+        "text": "Kepolisian Resor dan Pengadilan Negeri"
+      },
+      {
+        "key": "E",
+        "text": "Tidak memerlukan tembusan kepada instansi mana pun"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Penggunaan hub transportasi dilaporkan kepada BPOM dengan tembusan UPT BPOM dan Dinkes Provinsi serta dilengkapi audit internal.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-26",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Pada kendaraan berpendingin untuk distribusi obat, seberapa sering alat pemantau suhu wajib dikalibrasi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Minimal sebulan sekali"
+      },
+      {
+        "key": "B",
+        "text": "Minimal 3 bulan sekali"
+      },
+      {
+        "key": "C",
+        "text": "Minimal sekali setahun"
+      },
+      {
+        "key": "D",
+        "text": "Minimal 2 tahun sekali"
+      },
+      {
+        "key": "E",
+        "text": "Hanya saat kendaraan baru dibeli"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Alat pemantau suhu pada kendaraan berpendingin wajib dikalibrasi minimal sekali setahun. Kendaraan juga disarankan dilengkapi GPS dan tombol pemutus mesin.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-27",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Dalam pengemasan obat dengan pendingin tambahan selama pengiriman, larangan yang harus diperhatikan terkait penggunaan dry ice atau coolpack adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dry ice hanya boleh digunakan pada malam hari"
+      },
+      {
+        "key": "B",
+        "text": "Dry ice/coolpack tidak boleh bersentuhan langsung dengan produk obat"
+      },
+      {
+        "key": "C",
+        "text": "Coolpack tidak boleh diletakkan di dalam kotak berinsulasi"
+      },
+      {
+        "key": "D",
+        "text": "Pengemasan dengan coolpack wajib dibuka setiap 2 jam"
+      },
+      {
+        "key": "E",
+        "text": "Produk rantai dingin dilarang menggunakan wadah berpenyekat"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Dry ice maupun coolpack tidak boleh bersentuhan langsung dengan produk obat karena dapat menyebabkan pembekuan lokal dan merusak mutu produk.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-28",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Perbedaan utama antara Surat Keterangan Impor (SKI) Border dan SKI Post Border sesuai PerBPOM No. 26 Tahun 2022 adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "SKI Border diajukan sebelum barang keluar kawasan pabean, sedangkan Post Border dapat sebelum atau setelah barang keluar kawasan pabean"
+      },
+      {
+        "key": "B",
+        "text": "SKI Border hanya untuk ekspor, sedangkan Post Border hanya untuk impor"
+      },
+      {
+        "key": "C",
+        "text": "SKI Post Border berlaku khusus untuk narkotika golongan I"
+      },
+      {
+        "key": "D",
+        "text": "SKI Border tidak memerlukan dokumen izin edar"
+      },
+      {
+        "key": "E",
+        "text": "SKI Post Border hanya diterbitkan oleh Dinas Kesehatan Kabupaten"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Sesuai PerBPOM 26/2022, SKI Border wajib dipenuhi sebelum barang keluar kawasan pabean, sementara SKI Post Border sebelum/setelah barang keluar kawasan pabean.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-29",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Terkait pemasukan bahan obat melalui jalur Special Access Scheme (SAS) sesuai PerBPOM No. 30 Tahun 2022, pernyataan yang benar adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Boleh diperjualbelikan secara bebas kepada apotek ritel"
+      },
+      {
+        "key": "B",
+        "text": "Tidak boleh dikomersialkan, hanya untuk penelitian/pengembangan produk atau ilmu pengetahuan/donasi (kecuali NPP)"
+      },
+      {
+        "key": "C",
+        "text": "Dapat digunakan tanpa batasan jumlah untuk produksi komersial"
+      },
+      {
+        "key": "D",
+        "text": "Berlaku otomatis untuk seluruh bahan baku kosmetik"
+      },
+      {
+        "key": "E",
+        "text": "Bebas dari kewajiban pelaporan realisasi pemasukan"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Bahan obat jalur SAS (PerBPOM 30/2022) tidak boleh dikomersialkan dan hanya diperuntukkan bagi penelitian, pengembangan produk, ilmu pengetahuan, atau donasi (dikecualikan untuk NPP).",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-30",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Berdasarkan PerBPOM No. 14 Tahun 2023 tentang pelaporan bahan obat, batas waktu pelaporan bulanan untuk bahan obat NON-NPP/OOT adalah paling lambat setiap...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tanggal 5 bulan berikutnya"
+      },
+      {
+        "key": "B",
+        "text": "Tanggal 10 bulan berikutnya"
+      },
+      {
+        "key": "C",
+        "text": "Tanggal 15 bulan berikutnya"
+      },
+      {
+        "key": "D",
+        "text": "Tanggal 25 bulan berikutnya"
+      },
+      {
+        "key": "E",
+        "text": "Tanggal 30 setiap triwulan"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Menurut PerBPOM 14/2023: pelaporan non-NPP/OOT maksimal tanggal 25; sedangkan NPP/OOT maksimal tanggal 10.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-31",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Batas waktu pelaporan impor-ekspor Narkotika (N) dan Psikotropika/Prekursor (PP) berturut-turut sesuai PerBPOM No. 14 Tahun 2023 adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Narkotika maks 3 HK; Psikotropika/Prekursor maks 7 HK"
+      },
+      {
+        "key": "B",
+        "text": "Narkotika maks 7 HK; Psikotropika/Prekursor maks 14 HK"
+      },
+      {
+        "key": "C",
+        "text": "Keduanya maksimal 10 hari kalender"
+      },
+      {
+        "key": "D",
+        "text": "Narkotika maks 24 jam; Psikotropika/Prekursor maks 3 HK"
+      },
+      {
+        "key": "E",
+        "text": "Keduanya dilaporkan bersama setiap tanggal 25"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Pelaporan realisasi impor-ekspor: Narkotika (N) maksimal 3 hari kerja (HK), sedangkan Psikotropika/Prekursor (PP) maksimal 7 hari kerja (HK).",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-32",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Menurut Permenkes No. 14 Tahun 2021, manakah yang termasuk 4 tujuan penyaluran akhir (end user) bahan obat yang diperbolehkan bagi PBF Bahan Obat?",
+    "options": [
+      {
+        "key": "A",
+        "text": "IF, Apotek, IFRS, dan LIP"
+      },
+      {
+        "key": "B",
+        "text": "IF, Klinik Pratama, Toko Obat, dan Supermarket"
+      },
+      {
+        "key": "C",
+        "text": "PBF lain, Toko Obat Berizin, Apotek, dan Dokter Praktik"
+      },
+      {
+        "key": "D",
+        "text": "Apotek, Puskesmas, Gudang Farmasi Provinsi, dan Retail"
+      },
+      {
+        "key": "E",
+        "text": "IFRS, PBF Cabang, Pedagang Besar Kosmetik, dan LIP"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Lima tujuan penyaluran bahan obat meliputi IF (Industri Farmasi), Apotek, IFRS, LIP (Lembaga Ilmu Pengetahuan) sebagai end user, serta PBF/PBF Cabang lain (bukan end user).",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-33",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Dalam kegiatan pengemasan ulang (repacking) bahan obat, berapa lama contoh pertinggal (retained sample) dari setiap bets wajib disimpan?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Minimal 3 bulan"
+      },
+      {
+        "key": "B",
+        "text": "Minimal 6 bulan"
+      },
+      {
+        "key": "C",
+        "text": "Minimal 1 tahun"
+      },
+      {
+        "key": "D",
+        "text": "Minimal 3 tahun"
+      },
+      {
+        "key": "E",
+        "text": "Minimal 5 tahun"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Repacking bahan obat wajib mendapat izin produsen (quality agreement), sesuai CPOB, tidak memakai bahan kemas bekas, serta menyimpan retained sample tiap bets minimal 1 tahun.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-34",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Sesuai Permenkes No. 5 Tahun 2023 mengenai Importir Terdaftar (IT) Psikotropika dan Prekursor, impor hanya dapat dilakukan berdasarkan pesanan dari...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Apotek atau Toko Obat Berizin"
+      },
+      {
+        "key": "B",
+        "text": "Industri Farmasi (IF) atau Lembaga Ilmu Pengetahuan (LIP) dan wajib distribusi langsung"
+      },
+      {
+        "key": "C",
+        "text": "PBF Cabang untuk ditimbun sebagai stok cadangan"
+      },
+      {
+        "key": "D",
+        "text": "Rumah sakit swasta tanpa surat pesanan khusus"
+      },
+      {
+        "key": "E",
+        "text": "Penyelenggara Sistem Elektronik (PSE)"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "IT Psikotropika/Prekursor mengimpor berdasarkan pesanan dari IF atau LIP dan wajib disalurkan secara langsung.",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-35",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Perubahan struktural jumlah klausul pada Bab V Operasional antara PerBPOM No. 6 Tahun 2020 dan PerBPOM No. 20 Tahun 2025 adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Berkurang dari 89 klausul menjadi 54 klausul"
+      },
+      {
+        "key": "B",
+        "text": "Tetap 54 klausul tanpa penambahan"
+      },
+      {
+        "key": "C",
+        "text": "Bertambah dari 54 klausul menjadi 89 klausul"
+      },
+      {
+        "key": "D",
+        "text": "Bertambah dari 40 klausul menjadi 60 klausul"
+      },
+      {
+        "key": "E",
+        "text": "Berkurang dari 100 klausul menjadi 75 klausul"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Pada PerBPOM No. 20 Tahun 2025, jumlah klausul Bab V Operasional meningkat dari 54 klausul (PerBPOM 6/2020) menjadi 89 klausul.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-36",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Berdasarkan klausul 5.6 CDOB, persyaratan terhadap pemasok eksipien non-farmasi yang memasok fasilitas distribusi bahan obat adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cukup memiliki NPWP pribadi tanpa izin usaha"
+      },
+      {
+        "key": "B",
+        "text": "Wajib memiliki izin berusaha dan menerapkan prinsip CPOB atau dokumen setara (mis. Excipact)"
+      },
+      {
+        "key": "C",
+        "text": "Bebas dari kewajiban kualifikasi pemasok"
+      },
+      {
+        "key": "D",
+        "text": "Hanya perlu menyerahkan sampel uji tanpa dokumen mutu"
+      },
+      {
+        "key": "E",
+        "text": "Wajib memiliki izin edar obat keras dari BPOM"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Pemasok eksipien non-farmasi (klausul 5.6) wajib memiliki izin berusaha serta menerapkan prinsip CPOB atau standar dokumen setara seperti Excipact.",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-37",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Situasi berikut yang memerlukan peningkatan kehati-hatian dalam kualifikasi pemasok (klausul 5.22–5.29 CDOB) adalah, KECUALI...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Produk obat yang rawan pemalsuan"
+      },
+      {
+        "key": "B",
+        "text": "Penawaran obat dalam jumlah besar pada saat terjadi kelangkaan"
+      },
+      {
+        "key": "C",
+        "text": "Harga penawaran yang tidak wajar (jauh di bawah harga normal)"
+      },
+      {
+        "key": "D",
+        "text": "Pembelian rutin langsung dari industri farmasi resmi dengan harga pasar wajar"
+      },
+      {
+        "key": "E",
+        "text": "Pemasok baru yang belum pernah diaudit dan menawarkan diskon ekstrem"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Kehati-hatian ekstra pada pemasok diterapkan untuk obat rawan pemalsuan, penawaran jumlah besar saat kelangkaan, dan harga yang tidak wajar.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-38",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Tiga aspek utama yang dinilai dalam kualifikasi pelanggan sesuai klausul 5.34–5.35 CDOB adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Omzet bulanan, jumlah karyawan, dan lokasi parkir"
+      },
+      {
+        "key": "B",
+        "text": "Aspek sarana (perizinan), produk (NIE/protokol), dan operasional (kapabilitas)"
+      },
+      {
+        "key": "C",
+        "text": "Jenis rekening bank, lama berdiri, dan status kepemilikan gedung"
+      },
+      {
+        "key": "D",
+        "text": "Promosi media sosial, jarak dari pelabuhan, dan jadwal buka"
+      },
+      {
+        "key": "E",
+        "text": "Riwayat kredit, bunga cicilan, dan jaminan aset"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Kualifikasi pelanggan mencakup 3 aspek: sarana (perizinan), produk (NIE/protokol), dan operasional (kapabilitas).",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-39",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Menurut klausul 5.56–5.57 CDOB, tindakan yang harus diambil apabila terjadi tumpahan produk obat di area penyimpanan adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dibiarkan hingga jadwal pembersihan mingguan"
+      },
+      {
+        "key": "B",
+        "text": "Menutup area tumpahan dengan kardus tanpa membersihkan"
+      },
+      {
+        "key": "C",
+        "text": "Wajib memiliki prosedur pembersihan dan segera dibersihkan sesegera mungkin"
+      },
+      {
+        "key": "D",
+        "text": "Menyapu obat yang tumpah lalu memasukkannya kembali ke kemasan"
+      },
+      {
+        "key": "E",
+        "text": "Menunggu kunjungan inspektur BPOM untuk verifikasi tumpahan"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Fasilitas distribusi wajib memiliki prosedur pembersihan tumpahan dan membersihkannya sesegera mungkin untuk mencegah kontaminasi silang dan risiko keselamatan.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-40",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Langkah ganda yang wajib dilakukan terhadap obat yang telah melewati tanggal kedaluwarsa sesuai klausul 5.58 CDOB adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menurunkan harga jual dan memindahkannya ke rak depan"
+      },
+      {
+        "key": "B",
+        "text": "Pemisahan fisik dari stok jual dan pemblokiran secara elektronik pada sistem"
+      },
+      {
+        "key": "C",
+        "text": "Menandai dus dengan spidol tanpa mengubah status di komputer"
+      },
+      {
+        "key": "D",
+        "text": "Menggabungkannya dengan obat pesanan pelanggan baru"
+      },
+      {
+        "key": "E",
+        "text": "Mengirimkannya kembali ke produsen tanpa pencatatan"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Klausul 5.58 CDOB mewajibkan obat kedaluwarsa dipisahkan secara fisik sekaligus diblokir secara elektronik agar tidak dapat terambil atau tersalurkan.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-41",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Apabila Surat Pesanan (SP) elektronik dikirimkan melalui platform PSE/PPMSE sesuai klausul 5.75 CDOB, maka dokumen transaksi yang wajib melengkapinya adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kwitansi tulis tangan tanpa nomor seri"
+      },
+      {
+        "key": "B",
+        "text": "Faktur elektronik melalui sistem PSE/PPMSE tersebut"
+      },
+      {
+        "key": "C",
+        "text": "Fotokopi KTP pengemudi ekspedisi"
+      },
+      {
+        "key": "D",
+        "text": "Surat keterangan domisili pelanggan"
+      },
+      {
+        "key": "E",
+        "text": "Catatan lisan yang direkam pada aplikasi telepon"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "SP elektronik melalui PSE/PPMSE wajib dilengkapi faktur elektronik yang diterbitkan melalui sistem PSE/PPMSE (klausul 5.75).",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-42",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Berdasarkan butir 8.4 CDOB PerBPOM No. 20 Tahun 2025, siapa yang wajib mengkoordinir pelaksanaan inspeksi diri?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Manajer pemasaran atau staf keuangan"
+      },
+      {
+        "key": "B",
+        "text": "APJ fasilitas distribusi atau PJ PSE/PPMSE"
+      },
+      {
+        "key": "C",
+        "text": "Kepala keamanan gedung"
+      },
+      {
+        "key": "D",
+        "text": "Perwakilan dari pihak pelanggan utama"
+      },
+      {
+        "key": "E",
+        "text": "Teknisi pemeliharaan kendaraan pengiriman"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Inspeksi diri wajib dikoordinir oleh APJ fasilitas distribusi atau PJ PSE/PPMSE sesuai butir 8.4 CDOB.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-43",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Perbedaan mendasar antara Corrective Action (CA) dan Preventive Action (PA) dalam sistem CAPA adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "CA bersifat proaktif mencegah potensi masalah; PA memperbaiki masalah yang sudah terjadi"
+      },
+      {
+        "key": "B",
+        "text": "CA memperbaiki ketidaksesuaian yang sudah terjadi; PA bersifat proaktif mencegah potensi masalah serupa"
+      },
+      {
+        "key": "C",
+        "text": "CA hanya dilakukan oleh BPOM; PA dilakukan oleh internal perusahaan"
+      },
+      {
+        "key": "D",
+        "text": "CA dan PA tidak memerlukan analisis akar masalah"
+      },
+      {
+        "key": "E",
+        "text": "PA hanya diterapkan apabila sudah terjadi kehilangan obat"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Corrective Action (CA) bertujuan memperbaiki ketidaksesuaian yang telah terjadi, sedangkan Preventive Action (PA) bersifat proaktif mencegah terulangnya atau munculnya potensi masalah.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-44",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Dalam struktur tim CAPA, peran manajemen puncak adalah sebagai...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Team leader"
+      },
+      {
+        "key": "B",
+        "text": "Facilitator"
+      },
+      {
+        "key": "C",
+        "text": "Supporter"
+      },
+      {
+        "key": "D",
+        "text": "Auditor eksternal"
+      },
+      {
+        "key": "E",
+        "text": "Saksi pemusnahan"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Dalam tim CAPA: Manajemen berperan sebagai facilitator, PJ/APJ sebagai team leader, dan personil terkait sebagai supporter.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-45",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Urutan 7 siklus CAPA yang benar adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Pencatatan Temuan → Investigasi & Root Cause → CA → PA → Implementasi & Dokumentasi → Pemeriksaan Efektivitas → Penutupan & Trending"
+      },
+      {
+        "key": "B",
+        "text": "Penutupan → Pencatatan Temuan → CA → PA → Investigasi → Pemeriksaan Efektivitas → Implementasi"
+      },
+      {
+        "key": "C",
+        "text": "Investigasi → Implementasi → Pencatatan Temuan → PA → CA → Trending → Pemeriksaan Efektivitas"
+      },
+      {
+        "key": "D",
+        "text": "CA → PA → Pencatatan Temuan → Investigasi → Pemeriksaan Efektivitas → Implementasi → Penutupan"
+      },
+      {
+        "key": "E",
+        "text": "Pencatatan Temuan → CA → Implementasi → Investigasi & Root Cause → PA → Penutupan → Pemeriksaan Efektivitas"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Tujuh siklus CAPA: Pencatatan Temuan → Investigasi & Root Cause → CA → PA → Implementasi & Dokumentasi → Pemeriksaan Efektivitas → Penutupan & Trending.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-46",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Tiga metode yang lazim digunakan untuk melakukan analisis akar masalah (root cause analysis) dalam penyusunan CAPA adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "FIFO, FEFO, dan LIFO"
+      },
+      {
+        "key": "B",
+        "text": "5 Whys, Fishbone Diagram, dan Timeline Analysis"
+      },
+      {
+        "key": "C",
+        "text": "EOQ, ROP, dan Safety Stock"
+      },
+      {
+        "key": "D",
+        "text": "SWOT, PESTLE, dan BCG Matrix"
+      },
+      {
+        "key": "E",
+        "text": "ALCOA, VVM, dan Audit Trail"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Metode root cause analysis pada CAPA meliputi 5 Whys, Fishbone Diagram, dan Timeline Analysis.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-47",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Apabila pada tahap pemeriksaan efektivitas ditemukan bahwa tindakan CAPA belum efektif menghilangkan akar masalah, maka tindakan yang wajib diambil adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tetap menutup CAPA agar target laporan bulanan tercapai"
+      },
+      {
+        "key": "B",
+        "text": "Membuka kembali (re-open) CAPA tersebut untuk evaluasi dan perbaikan ulang"
+      },
+      {
+        "key": "C",
+        "text": "Menghapus catatan temuan awal dari arsip mutu"
+      },
+      {
+        "key": "D",
+        "text": "Menunggu inspeksi eksternal BPOM berikutnya"
+      },
+      {
+        "key": "E",
+        "text": "Memindahkan tanggung jawab kepada staf baru tanpa revisi prosedur"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Jika hasil verifikasi efektivitas menunjukkan perbaikan belum efektif, CAPA wajib dibuka kembali untuk investigasi ulang dan tindakan perbaikan lanjutan.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-48",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Rentang suhu penyimpanan standar untuk chiller/cold room, freezer, dan deep freezer secara berturut-turut adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "+8°C s.d. +15°C; −5°C s.d. −10°C; −30°C s.d. −40°C"
+      },
+      {
+        "key": "B",
+        "text": "+2°C s.d. +8°C; −15°C s.d. −25°C; −60°C s.d. −80°C"
+      },
+      {
+        "key": "C",
+        "text": "+2°C s.d. +10°C; −10°C s.d. −20°C; −40°C s.d. −50°C"
+      },
+      {
+        "key": "D",
+        "text": "0°C s.d. +4°C; −20°C s.d. −30°C; −50°C s.d. −70°C"
+      },
+      {
+        "key": "E",
+        "text": "+1°C s.d. +6°C; −12°C s.d. −18°C; −45°C s.d. −65°C"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Standar suhu CCP: Chiller/cold room +2°C s.d. +8°C; Freezer −15°C s.d. −25°C; Deep freezer −60°C s.d. −80°C.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-49",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Untuk memastikan sirkulasi udara dingin berjalan merata, berapa jarak minimal antar kotak/dinding dalam chiller serta jarak chiller ke dinding ruangan?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Antar kotak 5 cm; chiller ke dinding ruangan 5 cm"
+      },
+      {
+        "key": "B",
+        "text": "Antar kotak/dinding dalam 1–2 cm; chiller ke dinding ruangan 15 cm"
+      },
+      {
+        "key": "C",
+        "text": "Antar kotak 10 cm; chiller ke dinding ruangan 2 cm"
+      },
+      {
+        "key": "D",
+        "text": "Kotak boleh menempel rapat; chiller ke dinding ruangan 30 cm"
+      },
+      {
+        "key": "E",
+        "text": "Antar kotak 1–2 cm; chiller boleh menempel langsung ke dinding ruangan"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Jarak antar kotak dan ke dinding bagian dalam adalah 1–2 cm, sedangkan jarak bagian belakang/samping chiller ke dinding ruangan minimal 15 cm.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-50",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Frekuensi minimal pemantauan dan pencatatan suhu manual untuk produk rantai dingin (CCP) adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "1× sehari setiap hari kerja (Senin–Jumat)"
+      },
+      {
+        "key": "B",
+        "text": "2× sehari setiap hari kerja saja"
+      },
+      {
+        "key": "C",
+        "text": "Minimal 3× sehari (pagi, siang, sore), 7 hari/minggu termasuk hari libur"
+      },
+      {
+        "key": "D",
+        "text": "Setiap 3 hari sekali pada akhir shift"
+      },
+      {
+        "key": "E",
+        "text": "Hanya saat listrik padam atau pintu sering dibuka"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Pemantauan suhu manual produk rantai dingin wajib dilakukan minimal 3× sehari (pagi, siang, sore) selama 7 hari/minggu termasuk hari libur.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-51",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Seberapa sering kalibrasi alat pengendali/pemantau suhu dan verifikasi alarm suhu/kelembapan pada fasilitas CCP wajib dilakukan?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kalibrasi min 1× setahun; verifikasi alarm min 6 bulan sekali"
+      },
+      {
+        "key": "B",
+        "text": "Kalibrasi min 2 tahun sekali; verifikasi alarm 1× setahun"
+      },
+      {
+        "key": "C",
+        "text": "Keduanya dilakukan 1× setiap 5 tahun"
+      },
+      {
+        "key": "D",
+        "text": "Kalibrasi min 6 bulan sekali; verifikasi alarm 2 tahun sekali"
+      },
+      {
+        "key": "E",
+        "text": "Kalibrasi hanya saat rusak; alarm tidak perlu diverifikasi"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Pada fasilitas CCP, kalibrasi alat pengendali suhu dilakukan minimal 1× setahun dan verifikasi fungsi alarm suhu/kelembapan minimal 6 bulan sekali.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-52",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Dalam melakukan validasi pengiriman vaksin untuk rute dengan waktu tempuh normal 2 jam, protokol pengujian yang sesuai standar adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Diuji 1 jam menggunakan vaksin asli sebanyak 1 kali"
+      },
+      {
+        "key": "B",
+        "text": "Diuji 3 jam menggunakan dummy vaksin dengan pengulangan 3 kali"
+      },
+      {
+        "key": "C",
+        "text": "Diuji 2 jam tanpa pengulangan menggunakan botol kosong"
+      },
+      {
+        "key": "D",
+        "text": "Diuji 6 jam menggunakan dry ice langsung menempel pada kemasan"
+      },
+      {
+        "key": "E",
+        "text": "Tidak memerlukan pengujian rute jika kendaraan baru"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Validasi pengiriman vaksin untuk rute 2 jam diuji selama 3 jam menggunakan dummy vaksin dengan pengulangan sebanyak 3 kali.",
+    "difficulty": "sulit"
+  },
+  {
+    "id": "cdob-53",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Indikator visual yang menempel pada vial vaksin untuk memantau paparan panas kumulatif selama distribusi dan penyimpanan adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit Trail"
+      },
+      {
+        "key": "B",
+        "text": "Vaccine Vial Monitor (VVM)"
+      },
+      {
+        "key": "C",
+        "text": "ALCOA Plus"
+      },
+      {
+        "key": "D",
+        "text": "Fishbone Indicator"
+      },
+      {
+        "key": "E",
+        "text": "Surat Keterangan Impor (SKI)"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "VVM (Vaccine Vial Monitor) digunakan untuk memantau paparan panas kumulatif pada vial vaksin dan menjadi salah satu syarat bukti kondisi suhu produk rantai dingin.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-54",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Mengapa kotak berisi vaksin di dalam chiller tidak boleh ditumpuk rapat menempel pada dinding dalam chiller?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Agar warna label kotak tidak mudah pudar"
+      },
+      {
+        "key": "B",
+        "text": "Untuk menjaga sirkulasi udara dingin merata dan mencegah titik panas maupun pembekuan lokal"
+      },
+      {
+        "key": "C",
+        "text": "Supaya APJ dapat langsung memindahkan chiller dengan mudah"
+      },
+      {
+        "key": "D",
+        "text": "Untuk mengurangi biaya konsumsi listrik hingga 50%"
+      },
+      {
+        "key": "E",
+        "text": "Agar alarm suhu tidak berbunyi saat pintu ditutup"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Memberi jarak 1–2 cm antar kotak dan ke dinding dalam memastikan aliran udara dingin bersirkulasi merata sehingga suhu tetap homogen dalam rentang +2°C s.d. +8°C.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-55",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Menurut butir 12.29 CDOB PerBPOM No. 20 Tahun 2025, Berita Acara Pemusnahan (BAP) Narkotika, Psikotropika, dan Prekursor (NPP) wajib dibuat dalam...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rangkap 1"
+      },
+      {
+        "key": "B",
+        "text": "Rangkap 2"
+      },
+      {
+        "key": "C",
+        "text": "Rangkap 3"
+      },
+      {
+        "key": "D",
+        "text": "Rangkap 4"
+      },
+      {
+        "key": "E",
+        "text": "Rangkap 6"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Sesuai butir 12.29 CDOB, BAP pemusnahan NPP dibuat rangkap 3.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-56",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Bagaimana ketentuan pengamanan fisik lemari/gudang khusus penyimpanan Narkotika, Psikotropika, dan Prekursor (NPP)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cukup menggunakan satu gembok standar yang dipegang petugas kebersihan"
+      },
+      {
+        "key": "B",
+        "text": "Disimpan terpisah, aman, dengan 2 kunci berbeda yang dikuasai oleh APJ dan Tenaga Kefarmasian/Kepala Gudang"
+      },
+      {
+        "key": "C",
+        "text": "Boleh dicampur pada rak obat bebas terbatas asalkan di bagian paling atas"
+      },
+      {
+        "key": "D",
+        "text": "Pintu dibiarkan tidak terkunci selama jam operasional kantor"
+      },
+      {
+        "key": "E",
+        "text": "Kedua kunci wajib dipegang oleh satu orang staf administrasi"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Penyimpanan NPP harus terpisah, aman, dan menggunakan 2 kunci berbeda yang masing-masing dikuasai oleh APJ dan Tenaga Kefarmasian/Kepala Gudang.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-57",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Apabila PBF menerima Surat Pesanan (SP) NPP atau OOT yang tidak dapat dilayani (baik sebagian maupun seluruhnya), batas waktu penerbitan Surat Penolakan adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Paling lama 24 jam"
+      },
+      {
+        "key": "B",
+        "text": "Paling lama 3 hari kerja"
+      },
+      {
+        "key": "C",
+        "text": "Paling lama 7 hari kerja, dan SP tetap diarsipkan dengan tanda batal yang jelas"
+      },
+      {
+        "key": "D",
+        "text": "Paling lama 14 hari kerja"
+      },
+      {
+        "key": "E",
+        "text": "Paling lama 30 hari kalender"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Untuk SP NPP/OOT yang tidak dapat dilayani, Surat Penolakan wajib diterbitkan paling lama 7 hari kerja dan SP asli tetap diarsipkan dengan tanda pembatalan yang jelas.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-58",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Frekuensi minimal pelaksanaan stock opname untuk sediaan NPP dan OOT di fasilitas distribusi adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Minimal 1 tahun sekali"
+      },
+      {
+        "key": "B",
+        "text": "Minimal 6 bulan sekali"
+      },
+      {
+        "key": "C",
+        "text": "Minimal 3 bulan sekali"
+      },
+      {
+        "key": "D",
+        "text": "Minimal 1 bulan sekali"
+      },
+      {
+        "key": "E",
+        "text": "Minimal 1 minggu sekali"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Stock opname untuk NPP dan OOT wajib dilakukan minimal 1 bulan sekali.",
+    "difficulty": "mudah"
+  },
+  {
+    "id": "cdob-59",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Komponen informasi wajib yang harus tercantum dalam Berita Acara Pemusnahan (BAP) obat sesuai klausul 5.67 CDOB meliputi...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Identitas obat, waktu/tempat, cara & alasan pemusnahan, nama PJ, serta nama & tanda tangan saksi"
+      },
+      {
+        "key": "B",
+        "text": "Hanya jumlah dus dan total kerugian finansial"
+      },
+      {
+        "key": "C",
+        "text": "Nama pemasok, nomor faktur pembelian, dan merek kendaraan pengangkut"
+      },
+      {
+        "key": "D",
+        "text": "Surat rekomendasi dari pelanggan dan foto staf gudang"
+      },
+      {
+        "key": "E",
+        "text": "Nomor rekening perusahaan dan nama bank"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Klausul 5.67 CDOB mensyaratkan BAP memuat identitas obat, waktu/tempat pelaksanaan, cara & alasan pemusnahan, nama PJ, serta nama dan tanda tangan saksi.",
+    "difficulty": "sedang"
+  },
+  {
+    "id": "cdob-60",
+    "moduleId": "manajemen-ekonomi",
+    "source": "CDOB PerBPOM No. 20 Tahun 2025",
+    "stem": "Dalam pengelolaan dokumentasi dan pelaporan bulanan NPP/OOT dibandingkan obat reguler, pernyataan yang paling tepat adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "NPP/OOT tidak wajib dilaporkan secara bulanan"
+      },
+      {
+        "key": "B",
+        "text": "Pelaporan bulanan NPP/OOT maksimal tanggal 10 bulan berikutnya, lebih awal dari batas maksimal bahan obat non-NPP/OOT (tanggal 25)"
+      },
+      {
+        "key": "C",
+        "text": "NPP/OOT cukup dilaporkan setahun sekali bersamaan dengan inspeksi diri"
+      },
+      {
+        "key": "D",
+        "text": "Batas pelaporan bulanan NPP/OOT adalah tanggal 25, sedangkan non-NPP/OOT tanggal 10"
+      },
+      {
+        "key": "E",
+        "text": "Stock opname NPP/OOT cukup dilakukan setiap akhir semester"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Pelaporan bulanan NPP/OOT memiliki batas maksimal tanggal 10 bulan berikutnya, sedangkan non-NPP/OOT maksimal tanggal 25 (PerBPOM 14/2023).",
+    "difficulty": "sedang"
   }
 ]

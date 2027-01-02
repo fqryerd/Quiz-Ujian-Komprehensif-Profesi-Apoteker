@@ -7,7 +7,7 @@ export default function KuisPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Ujian CBT</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Login dengan akunmu, pilih paket 200 soal, dan masukkan token akses untuk mulai mengerjakan. Maksimal 1 percobaan per akun untuk setiap paket.
+          Login dengan akunmu, pilih salah satu dari 3 paket ujian (Paket 1 & 2: 200 soal, Paket 3 CDOB: 60 soal), dan masukkan token akses untuk mulai mengerjakan. Maksimal 1 percobaan per akun untuk setiap paket.
         </p>
       </div>
       <QuizRunner modules={MODULES} questions={QUESTIONS} />

@@ -540,8 +540,8 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
           </div>
         )}
 
-        {/* Pilihan 2 Paket Soal */}
-        <div className="grid gap-4 md:grid-cols-2">
+        {/* Pilihan Paket Soal */}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {QUIZ_PACKAGES.map((pkg) => {
             const isSelected = selectedPkgId === pkg.id;
             const doneInfo = completedPackages[pkg.id];
@@ -628,7 +628,14 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
               </div>
               <div className="grid grid-cols-[150px_1fr] gap-2 border-b border-slate-100 pb-2 text-xs sm:text-sm">
                 <span className="font-semibold text-slate-900">Batas waktu</span>
-                <span>{selectedPkg.durationMinutes} menit (3 jam 20 menit)</span>
+                <span>
+                  {selectedPkg.durationMinutes} menit (
+                  {Math.floor(selectedPkg.durationMinutes / 60)} jam
+                  {selectedPkg.durationMinutes % 60 > 0
+                    ? ` ${selectedPkg.durationMinutes % 60} menit`
+                    : ""}
+                  )
+                </span>
               </div>
               <div className="grid grid-cols-[150px_1fr] gap-2 border-b border-slate-100 pb-2 text-xs sm:text-sm">
                 <span className="font-semibold text-slate-900">Aturan timer</span>

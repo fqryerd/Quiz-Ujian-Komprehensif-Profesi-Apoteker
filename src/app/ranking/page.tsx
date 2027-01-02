@@ -18,7 +18,7 @@ interface LeaderboardRow {
   submitted_at: string;
 }
 
-type FilterPkg = "paket-1" | "paket-2";
+type FilterPkg = "paket-1" | "paket-2" | "paket-3";
 
 function formatDuration(totalSeconds: number) {
   const safe = Math.max(0, Math.floor(totalSeconds));

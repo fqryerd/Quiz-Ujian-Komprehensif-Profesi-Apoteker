@@ -72,7 +72,7 @@ create table if not exists public.material_bookmarks (
 -- Token Akses Kuis (disimpan di Supabase, diverifikasi lewat RPC agar tidak bisa diintip dari browser)
 create table if not exists public.quiz_tokens (
   id uuid primary key default gen_random_uuid(),
-  package_id text not null check (package_id in ('paket-1', 'paket-2', 'all')),
+  package_id text not null check (package_id in ('paket-1', 'paket-2', 'paket-3', 'all')),
   token text not null unique,
   label text,
   is_active boolean not null default true,
@@ -159,7 +159,8 @@ grant execute on function public.verify_quiz_token(text, text) to anon, authenti
 insert into public.quiz_tokens (package_id, token, label)
 values
   ('paket-1', 'APOTEKER-P1', 'Token awal Paket 1 (200 soal Tuntas CBT)'),
-  ('paket-2', 'APOTEKER-P2', 'Token awal Paket 2 (200 soal TO 2 Resep UKAI + Pelengkap)')
+  ('paket-2', 'APOTEKER-P2', 'Token awal Paket 2 (200 soal TO 2 Resep UKAI + Pelengkap)'),
+  ('paket-3', 'APOTEKER-P3', 'Token awal Paket 3 (60 soal Standar CDOB PerBPOM 20/2025)')
 on conflict (token) do nothing;
 
 -- Fungsi RPC Ranking / Leaderboard (email disamarkan demi privasi)

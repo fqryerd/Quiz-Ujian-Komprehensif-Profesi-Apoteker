@@ -23,7 +23,7 @@ export default function HomePage() {
     {
       href: "/kuis",
       title: "Ujian CBT",
-      desc: "2 paket ujian (200 soal/paket) dengan token akses, timer terkunci, navigasi soal, dan pembahasan.",
+      desc: "3 paket ujian (Paket 1 & 2: 200 soal, Paket 3 CDOB: 60 soal) dengan token akses, timer terkunci, navigasi soal, dan pembahasan.",
       count: `${QUESTIONS.length} soal`,
       icon: ClipboardCheck,
       accent: "text-emerald-700 bg-emerald-50",
