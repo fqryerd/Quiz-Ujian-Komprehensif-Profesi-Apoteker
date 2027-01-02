@@ -68,7 +68,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
   const supabaseReady = isSupabaseConfigured();
   const [phase, setPhase] = useState<QuizPhase>("landing");
   const [session, setSession] = useState<ActiveSession | null>(null);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number>(0);
   const [hydrated, setHydrated] = useState(false);
 
   // Token entry state
@@ -96,6 +96,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
   // Restore active session from localStorage & Supabase on mount
   useEffect(() => {
     let active = true;
+    setNowMs(Date.now());
     let restored: ActiveSession | null = null;
 
     try {
@@ -451,7 +452,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
   if (phase === "landing") {
     const selectedPkg =
       QUIZ_PACKAGES.find((p) => p.id === selectedPkgId) ?? QUIZ_PACKAGES[0];
-    const hasOngoing = session && Date.now() < session.endsAt;
+    const hasOngoing = session && nowMs > 0 && nowMs < session.endsAt;
 
     return (
       <div className="space-y-6">
@@ -1104,7 +1105,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
       stats.total > 0 ? Math.round((stats.correct / stats.total) * 1000) / 10 : 0;
     const elapsedSec = Math.min(
       session.durationSeconds,
-      Math.max(1, Math.floor(((submittedAtMs ?? Date.now()) - session.startedAt) / 1000))
+      Math.max(1, Math.floor(((submittedAtMs ?? nowMs) - session.startedAt) / 1000))
     );
 
     return (
