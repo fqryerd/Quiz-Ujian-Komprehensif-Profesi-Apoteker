@@ -161,3 +161,65 @@ values
   ('paket-1', 'APOTEKER-P1', 'Token awal Paket 1 (200 soal Tuntas CBT)'),
   ('paket-2', 'APOTEKER-P2', 'Token awal Paket 2 (200 soal TO 2 Resep UKAI + Pelengkap)')
 on conflict (token) do nothing;
+
+-- Fungsi RPC Ranking / Leaderboard (email disamarkan demi privasi)
+create or replace function public.get_quiz_leaderboard(
+  p_package_id text default 'paket-1'
+)
+returns table (
+  rank_position bigint,
+  user_id uuid,
+  display_name text,
+  package_id text,
+  score integer,
+  total_questions integer,
+  percentage numeric,
+  duration_seconds integer,
+  submitted_at timestamptz
+)
+language sql
+security definer
+set search_path = public, auth
+as $$
+  with ranked as (
+    select
+      s.user_id,
+      coalesce(
+        nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+        case
+          when position('@' in u.email) > 2 then
+            left(split_part(u.email, '@', 1), 2) || '***@' || split_part(u.email, '@', 2)
+          else
+            'Peserta-' || left(s.user_id::text, 6)
+        end
+      ) as display_name,
+      s.package_id,
+      coalesce(s.score, 0) as score,
+      s.total_questions,
+      round((coalesce(s.score, 0)::numeric / nullif(s.total_questions, 0)) * 100, 1) as percentage,
+      least(
+        s.duration_seconds,
+        greatest(1, extract(epoch from (coalesce(s.submitted_at, now()) - s.started_at))::integer)
+      ) as duration_seconds,
+      coalesce(s.submitted_at, now()) as submitted_at
+    from public.quiz_sessions s
+    join auth.users u on u.id = s.user_id
+    where s.status = 'submitted'
+      and s.package_id = p_package_id
+  )
+  select
+    row_number() over (order by score desc, duration_seconds asc, submitted_at asc) as rank_position,
+    user_id,
+    display_name,
+    package_id,
+    score,
+    total_questions,
+    percentage,
+    duration_seconds,
+    submitted_at
+  from ranked
+  order by rank_position asc
+  limit 100;
+$$;
+
+grant execute on function public.get_quiz_leaderboard(text) to anon, authenticated;

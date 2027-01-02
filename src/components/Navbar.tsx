@@ -2,13 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ClipboardCheck, Layers, LayoutDashboard, LogIn } from "lucide-react";
+import {
+  BookOpen,
+  ClipboardCheck,
+  Layers,
+  LayoutDashboard,
+  LogIn,
+  Trophy,
+} from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "Beranda", icon: LayoutDashboard },
   { href: "/materi", label: "Materi", icon: BookOpen },
   { href: "/flashcard", label: "Flashcard", icon: Layers },
   { href: "/kuis", label: "Ujian CBT", icon: ClipboardCheck },
+  { href: "/ranking", label: "Ranking", icon: Trophy },
 ];
 
 export function Navbar() {
