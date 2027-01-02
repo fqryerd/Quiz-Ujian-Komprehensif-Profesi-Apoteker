@@ -96,6 +96,10 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     reason: string;
   } | null>(null);
   const [autoSubmittedReason, setAutoSubmittedReason] = useState<string | null>(null);
+  const [submitSyncMsg, setSubmitSyncMsg] = useState<{
+    type: "saved" | "error";
+    text: string;
+  } | null>(null);
 
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const violationCooldownRef = useRef<number>(0);
@@ -328,29 +332,90 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     );
 
     const supabase = createClient();
-    if (supabase && userId) {
-      if (currentSession.sessionId) {
-        await supabase
-          .from("quiz_sessions")
-          .update({
-            status: "submitted",
-            answers: currentSession.answers,
-            flagged_ids: flaggedIds,
-            score: totalScore,
-            submitted_at: new Date(finishedAt).toISOString(),
-          })
-          .eq("id", currentSession.sessionId);
-      }
+    if (supabase) {
+      const activeUid =
+        userId ?? (await supabase.auth.getUser()).data.user?.id ?? null;
 
-      await supabase.from("quiz_attempts").insert({
-        user_id: userId,
-        module_id: currentSession.packageId,
-        score: totalScore,
-        total_questions: packageQuestions.length,
-        duration_seconds: elapsedSeconds,
-        answers: currentSession.answers,
-        flagged_ids: flaggedIds,
-      });
+      if (!activeUid) {
+        setSubmitSyncMsg({
+          type: "error",
+          text: "Nilai belum tercatat ke Ranking karena sesi login tidak aktif. Silakan login kembali.",
+        });
+      } else {
+        const submittedIso = new Date(finishedAt).toISOString();
+        let savedSession = false;
+        let lastErr: string | null = null;
+
+        if (currentSession.sessionId) {
+          const { data: updatedRows, error: updateErr } = await supabase
+            .from("quiz_sessions")
+            .update({
+              status: "submitted",
+              answers: currentSession.answers,
+              flagged_ids: flaggedIds,
+              score: totalScore,
+              submitted_at: submittedIso,
+            })
+            .eq("id", currentSession.sessionId)
+            .select("id");
+
+          if (updateErr) {
+            lastErr = updateErr.message;
+          } else if (updatedRows && updatedRows.length > 0) {
+            savedSession = true;
+          }
+        }
+
+        // Fallback: jika sessionId hilang atau baris belum ada di Supabase, langsung insert sebagai submitted
+        if (!savedSession) {
+          const { error: insertErr } = await supabase
+            .from("quiz_sessions")
+            .insert({
+              user_id: activeUid,
+              package_id: currentSession.packageId,
+              started_at: new Date(currentSession.startedAt).toISOString(),
+              ends_at: new Date(currentSession.endsAt).toISOString(),
+              duration_seconds: currentSession.durationSeconds,
+              answers: currentSession.answers,
+              flagged_ids: flaggedIds,
+              current_index: currentSession.currentIndex,
+              status: "submitted",
+              score: totalScore,
+              total_questions: packageQuestions.length,
+              submitted_at: submittedIso,
+            });
+
+          if (!insertErr) {
+            savedSession = true;
+          } else if (insertErr.code === "23505") {
+            savedSession = true;
+          } else {
+            lastErr = insertErr.message;
+          }
+        }
+
+        if (savedSession) {
+          setSubmitSyncMsg({
+            type: "saved",
+            text: "Skor kamu berhasil disimpan dan sudah masuk ke halaman Ranking.",
+          });
+        } else {
+          setSubmitSyncMsg({
+            type: "error",
+            text: `Skor gagal disimpan ke Ranking (${lastErr ?? "kesalahan database"}).`,
+          });
+        }
+
+        await supabase.from("quiz_attempts").insert({
+          user_id: activeUid,
+          module_id: currentSession.packageId,
+          score: totalScore,
+          total_questions: packageQuestions.length,
+          duration_seconds: elapsedSeconds,
+          answers: currentSession.answers,
+          flagged_ids: flaggedIds,
+        });
+      }
     }
   }, [session, packageQuestions, userId]);
 
@@ -543,7 +608,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
 
     let sessionId: string | undefined;
     if (userId) {
-      const { data: inserted } = await supabase
+      const { data: inserted, error: startInsertErr } = await supabase
         .from("quiz_sessions")
         .insert({
           user_id: userId,
@@ -560,6 +625,12 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
         })
         .select("id")
         .single();
+      if (startInsertErr) {
+        setTokenError(
+          `Gagal membuat sesi ujian di database (${startInsertErr.message}). Pastikan kamu sudah login dan coba lagi.`
+        );
+        return;
+      }
       sessionId = inserted?.id;
     }
 
@@ -577,6 +648,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
 
     isFinalizingRef.current = false;
     setAutoSubmittedReason(null);
+    setSubmitSyncMsg(null);
     setWarningModal(null);
     setSession(nextSession);
     sessionRef.current = nextSession;
@@ -1472,6 +1544,33 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
                 {autoSubmittedReason}
               </p>
             </div>
+          </div>
+        )}
+
+        {submitSyncMsg && (
+          <div
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 text-xs ${
+              submitSyncMsg.type === "saved"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                : "border-rose-200 bg-rose-50 text-rose-900"
+            }`}
+          >
+            <div className="flex items-center gap-2 font-medium">
+              {submitSyncMsg.type === "saved" ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              ) : (
+                <XCircle className="h-4 w-4 shrink-0 text-rose-600" />
+              )}
+              <span>{submitSyncMsg.text}</span>
+            </div>
+            {submitSyncMsg.type === "saved" && (
+              <Link
+                href="/ranking"
+                className="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white transition hover:bg-emerald-700"
+              >
+                Lihat Ranking
+              </Link>
+            )}
           </div>
         )}
 
