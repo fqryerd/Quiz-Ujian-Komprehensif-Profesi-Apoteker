@@ -41,12 +41,14 @@ interface ActiveSession {
   answers: Record<string, string>;
   flagged: Record<string, boolean>;
   currentIndex: number;
+  violationCount?: number;
 }
 
 type QuizPhase = "landing" | "attempt" | "summary" | "review";
 type ReviewFilter = "all" | "correct" | "wrong" | "unanswered" | "flagged";
 
 const STORAGE_KEY = "mupa_moodle_session_v1";
+const MAX_VIOLATIONS = 3;
 
 function formatClock(totalSeconds: number) {
   const safe = Math.max(0, Math.floor(totalSeconds));
@@ -89,8 +91,17 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
   const [completedPackages, setCompletedPackages] = useState<
     Record<string, { score: number; totalQuestions: number }>
   >({});
+  const [warningModal, setWarningModal] = useState<{
+    count: number;
+    reason: string;
+  } | null>(null);
+  const [autoSubmittedReason, setAutoSubmittedReason] = useState<string | null>(null);
 
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const violationCooldownRef = useRef<number>(0);
+  const isFinalizingRef = useRef<boolean>(false);
+  const wasFullscreenRef = useRef<boolean>(false);
+  const sessionRef = useRef<ActiveSession | null>(null);
 
   const moduleMap = useMemo(() => {
     const map: Record<string, string> = {};
@@ -256,13 +267,40 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     return getQuestionsForPackage(questions, activePackage.id);
   }, [questions, activePackage.id]);
 
+  useEffect(() => {
+    sessionRef.current = session;
+  }, [session]);
+
+  const enterFullscreen = useCallback(async () => {
+    try {
+      if (typeof document !== "undefined" && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen?.();
+        wasFullscreenRef.current = true;
+      }
+    } catch {
+      // Abaikan jika browser menolak fullscreen otomatis
+    }
+  }, []);
+
   // Finalize submission
-  const finalizeQuiz = useCallback(async () => {
-    if (!session) return;
+  const finalizeQuiz = useCallback(async (autoReason?: string) => {
+    const currentSession = sessionRef.current ?? session;
+    if (!currentSession || isFinalizingRef.current) return;
+    isFinalizingRef.current = true;
     const finishedAt = Date.now();
     setShowConfirmSubmit(false);
+    setWarningModal(null);
+    setAutoSubmittedReason(autoReason ?? null);
     setSubmittedAtMs(finishedAt);
     setPhase("review");
+
+    try {
+      if (typeof document !== "undefined" && document.fullscreenElement) {
+        await document.exitFullscreen?.();
+      }
+    } catch {
+      // ignore
+    }
 
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -271,44 +309,46 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     }
 
     const totalScore = packageQuestions.reduce(
-      (acc, q) => acc + (session.answers[q.id] === q.correctKey ? 1 : 0),
+      (acc, q) => acc + (currentSession.answers[q.id] === q.correctKey ? 1 : 0),
       0
     );
     setCompletedPackages((prev) => ({
       ...prev,
-      [session.packageId]: {
+      [currentSession.packageId]: {
         score: totalScore,
         totalQuestions: packageQuestions.length,
       },
     }));
-    const flaggedIds = Object.keys(session.flagged).filter((k) => session.flagged[k]);
+    const flaggedIds = Object.keys(currentSession.flagged).filter(
+      (k) => currentSession.flagged[k]
+    );
     const elapsedSeconds = Math.min(
-      session.durationSeconds,
-      Math.max(1, Math.floor((finishedAt - session.startedAt) / 1000))
+      currentSession.durationSeconds,
+      Math.max(1, Math.floor((finishedAt - currentSession.startedAt) / 1000))
     );
 
     const supabase = createClient();
     if (supabase && userId) {
-      if (session.sessionId) {
+      if (currentSession.sessionId) {
         await supabase
           .from("quiz_sessions")
           .update({
             status: "submitted",
-            answers: session.answers,
+            answers: currentSession.answers,
             flagged_ids: flaggedIds,
             score: totalScore,
             submitted_at: new Date(finishedAt).toISOString(),
           })
-          .eq("id", session.sessionId);
+          .eq("id", currentSession.sessionId);
       }
 
       await supabase.from("quiz_attempts").insert({
         user_id: userId,
-        module_id: session.packageId,
+        module_id: currentSession.packageId,
         score: totalScore,
         total_questions: packageQuestions.length,
         duration_seconds: elapsedSeconds,
-        answers: session.answers,
+        answers: currentSession.answers,
         flagged_ids: flaggedIds,
       });
     }
@@ -330,6 +370,96 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [session, phase, finalizeQuiz]);
+
+  // Pengawasan ujian: deteksi pindah tab, pindah jendela, keluar layar penuh, blokir copy/shortcut
+  useEffect(() => {
+    if (phase !== "attempt" && phase !== "summary") return;
+
+    const recordViolation = (reason: string) => {
+      if (isFinalizingRef.current) return;
+      const now = Date.now();
+      if (now - violationCooldownRef.current < 1500) return;
+      violationCooldownRef.current = now;
+
+      const currentSession = sessionRef.current;
+      if (!currentSession) return;
+
+      const nextCount = (currentSession.violationCount ?? 0) + 1;
+      const nextSession: ActiveSession = {
+        ...currentSession,
+        violationCount: nextCount,
+      };
+      sessionRef.current = nextSession;
+      setSession(nextSession);
+      persistLocal(nextSession);
+
+      if (nextCount >= MAX_VIOLATIONS) {
+        void finalizeQuiz(
+          `Ujian otomatis dikirim karena mencapai batas ${MAX_VIOLATIONS}× pelanggaran (${reason}).`
+        );
+      } else {
+        setWarningModal({ count: nextCount, reason });
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        recordViolation("berpindah tab atau meminimalkan browser");
+      }
+    };
+
+    const onWindowBlur = () => {
+      recordViolation("membuka atau berpindah ke jendela/aplikasi lain");
+    };
+
+    const onFullscreenChange = () => {
+      if (document.fullscreenElement) {
+        wasFullscreenRef.current = true;
+      } else if (wasFullscreenRef.current) {
+        wasFullscreenRef.current = false;
+        recordViolation("keluar dari mode layar penuh");
+      }
+    };
+
+    const onContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+    };
+
+    const onCopyCutPaste = (e: ClipboardEvent) => {
+      e.preventDefault();
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if (
+        key === "f12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "c", "v", "x"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("blur", onWindowBlur);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("contextmenu", onContextMenu);
+    document.addEventListener("copy", onCopyCutPaste);
+    document.addEventListener("cut", onCopyCutPaste);
+    document.addEventListener("paste", onCopyCutPaste);
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("blur", onWindowBlur);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("contextmenu", onContextMenu);
+      document.removeEventListener("copy", onCopyCutPaste);
+      document.removeEventListener("cut", onCopyCutPaste);
+      document.removeEventListener("paste", onCopyCutPaste);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [phase, persistLocal, finalizeQuiz]);
 
   const secondsLeft = session
     ? Math.max(0, Math.floor((session.endsAt - nowMs) / 1000))
@@ -442,15 +572,21 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
       answers: {},
       flagged: {},
       currentIndex: 0,
+      violationCount: 0,
     };
 
+    isFinalizingRef.current = false;
+    setAutoSubmittedReason(null);
+    setWarningModal(null);
     setSession(nextSession);
+    sessionRef.current = nextSession;
     setSubmittedAtMs(null);
     setReviewFilter("all");
     setTokenInput("");
     persistLocal(nextSession);
     setNowMs(startedAt);
     setPhase("attempt");
+    await enterFullscreen();
   };
 
   const currentQuestion = session
@@ -531,7 +667,10 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
             </div>
             <button
               type="button"
-              onClick={() => setPhase("attempt")}
+              onClick={() => {
+                setPhase("attempt");
+                void enterFullscreen();
+              }}
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-700"
             >
               <Play className="h-4 w-4" />
@@ -644,11 +783,19 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
                   <strong>tidak bisa di-reset</strong> meski halaman di-refresh atau tab ditutup.
                 </span>
               </div>
-              <div className="grid grid-cols-[150px_1fr] gap-2 text-xs sm:text-sm">
+              <div className="grid grid-cols-[150px_1fr] gap-2 border-b border-slate-100 pb-2 text-xs sm:text-sm">
                 <span className="font-semibold text-slate-900">Penyimpanan</span>
                 <span>
                   Jawaban dan tanda ragu-ragu tersimpan otomatis. Nilai & pembahasan tampil setelah
                   dikirim atau waktu habis.
+                </span>
+              </div>
+              <div className="grid grid-cols-[150px_1fr] gap-2 text-xs sm:text-sm">
+                <span className="font-semibold text-slate-900">Pengawasan layar</span>
+                <span>
+                  Dilarang berpindah tab, membuka jendela/aplikasi lain, atau keluar dari mode layar
+                  penuh. Batas maksimal <strong>{MAX_VIOLATIONS}× pelanggaran</strong> (ujian
+                  otomatis dikirim pada pelanggaran ke-{MAX_VIOLATIONS}).
                 </span>
               </div>
             </div>
@@ -762,9 +909,11 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     const selectedKey = session.answers[currentQuestion.id];
     const isFlagged = Boolean(session.flagged[currentQuestion.id]);
 
+    const violationCount = session.violationCount ?? 0;
+
     return (
-      <div className="space-y-4">
-        {/* Top Moodle Status & Locked Timer Bar */}
+      <div className="select-none space-y-4">
+        {/* Top CBT Status & Locked Timer Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -775,18 +924,34 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
             </p>
           </div>
 
-          <div
-            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-sm font-bold ${
-              isCriticalTime
-                ? "animate-pulse border-rose-400 bg-rose-50 text-rose-700"
-                : isWarningTime
-                  ? "border-amber-300 bg-amber-50 text-amber-800"
-                  : "border-slate-300 bg-slate-50 text-slate-900"
-            }`}
-            title="Timer terkunci dan tidak dapat di-reset"
-          >
-            <Clock className="h-4 w-4" />
-            <span>Sisa waktu {formatClock(secondsLeft)}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold ${
+                violationCount === 0
+                  ? "border-slate-200 bg-slate-50 text-slate-600"
+                  : "border-amber-300 bg-amber-50 text-amber-800"
+              }`}
+              title="Batas pindah tab / jendela lain / keluar layar penuh"
+            >
+              <AlertTriangle className="h-3.5 w-3.5" />
+              <span>
+                Pelanggaran {violationCount}/{MAX_VIOLATIONS}
+              </span>
+            </div>
+
+            <div
+              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-sm font-bold ${
+                isCriticalTime
+                  ? "animate-pulse border-rose-400 bg-rose-50 text-rose-700"
+                  : isWarningTime
+                    ? "border-amber-300 bg-amber-50 text-amber-800"
+                    : "border-slate-300 bg-slate-50 text-slate-900"
+              }`}
+              title="Timer terkunci dan tidak dapat di-reset"
+            >
+              <Clock className="h-4 w-4" />
+              <span>Sisa waktu {formatClock(secondsLeft)}</span>
+            </div>
           </div>
         </div>
 
@@ -1064,6 +1229,43 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
             </div>
           </div>
         )}
+
+        {/* Modal Peringatan Pelanggaran */}
+        {warningModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4">
+            <div className="w-full max-w-md space-y-4 rounded-xl border-2 border-amber-400 bg-white p-6 shadow-2xl">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                  <AlertTriangle className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">
+                    Peringatan Pelanggaran ({warningModal.count}/{MAX_VIOLATIONS})
+                  </h3>
+                  <p className="text-xs font-medium text-amber-700">
+                    Sisa kesempatan sebelum ujian otomatis dikirim:{" "}
+                    {MAX_VIOLATIONS - warningModal.count}×
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-700">
+                Sistem mendeteksi kamu <strong>{warningModal.reason}</strong> saat ujian
+                berlangsung. Jika mencapai <strong>{MAX_VIOLATIONS}× pelanggaran</strong>, ujian
+                akan langsung dikirim secara otomatis.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setWarningModal(null);
+                  void enterFullscreen();
+                }}
+                className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                Kembali ke Ujian (Layar Penuh)
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -1200,12 +1402,49 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
                 </button>
                 <button
                   type="button"
-                  onClick={finalizeQuiz}
+                  onClick={() => void finalizeQuiz()}
                   className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
                 >
                   Ya, kirim semua dan selesai
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Modal Peringatan Pelanggaran */}
+        {warningModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4">
+            <div className="w-full max-w-md space-y-4 rounded-xl border-2 border-amber-400 bg-white p-6 shadow-2xl">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                  <AlertTriangle className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">
+                    Peringatan Pelanggaran ({warningModal.count}/{MAX_VIOLATIONS})
+                  </h3>
+                  <p className="text-xs font-medium text-amber-700">
+                    Sisa kesempatan sebelum ujian otomatis dikirim:{" "}
+                    {MAX_VIOLATIONS - warningModal.count}×
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-700">
+                Sistem mendeteksi kamu <strong>{warningModal.reason}</strong> saat ujian
+                berlangsung. Jika mencapai <strong>{MAX_VIOLATIONS}× pelanggaran</strong>, ujian
+                akan langsung dikirim secara otomatis.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setWarningModal(null);
+                  void enterFullscreen();
+                }}
+                className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                Kembali ke Ujian (Layar Penuh)
+              </button>
             </div>
           </div>
         )}
@@ -1224,6 +1463,18 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
 
     return (
       <div className="space-y-6">
+        {autoSubmittedReason && (
+          <div className="flex items-start gap-3 rounded-xl border-2 border-rose-300 bg-rose-50 p-4 text-sm text-rose-900">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+            <div>
+              <p className="font-bold">Ujian Dikirim Otomatis Karena Pelanggaran</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-rose-800">
+                {autoSubmittedReason}
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
             <h2 className="text-lg font-bold text-slate-900">
