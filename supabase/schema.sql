@@ -133,6 +133,17 @@ create policy "material_bookmarks_own" on public.material_bookmarks
 create policy "quiz_sessions_own" on public.quiz_sessions
   for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
+-- Hak akses tabel untuk user yang login (RLS tetap membatasi data milik masing-masing akun)
+grant select, insert, update, delete on table public.quiz_sessions to authenticated;
+grant select, insert, update, delete on table public.quiz_attempts to authenticated;
+grant select, insert, update, delete on table public.flashcard_progress to authenticated;
+grant select, insert, update, delete on table public.material_bookmarks to authenticated;
+
+grant select on table public.modules to authenticated;
+grant select on table public.materials to authenticated;
+grant select on table public.questions to authenticated;
+grant select on table public.flashcards to authenticated;
+
 -- Fungsi RPC verifikasi token (SECURITY DEFINER: tidak membocorkan daftar token ke publik)
 create or replace function public.verify_quiz_token(
   p_package_id text,
