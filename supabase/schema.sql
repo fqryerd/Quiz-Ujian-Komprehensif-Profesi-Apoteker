@@ -69,6 +69,35 @@ create table if not exists public.material_bookmarks (
   primary key (user_id, material_id)
 );
 
+-- Token Akses Kuis (disimpan di Supabase, diverifikasi lewat RPC agar tidak bisa diintip dari browser)
+create table if not exists public.quiz_tokens (
+  id uuid primary key default gen_random_uuid(),
+  package_id text not null check (package_id in ('paket-1', 'paket-2', 'all')),
+  token text not null unique,
+  label text,
+  is_active boolean not null default true,
+  expires_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+-- Sesi Kuis Aktif (agar timer ends_at tidak bisa di-reset saat refresh/pindah perangkat)
+create table if not exists public.quiz_sessions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete cascade,
+  package_id text not null,
+  token_used text,
+  started_at timestamptz not null default now(),
+  ends_at timestamptz not null,
+  duration_seconds integer not null,
+  answers jsonb not null default '{}'::jsonb,
+  flagged_ids text[] not null default '{}',
+  current_index integer not null default 0,
+  status text not null default 'in_progress' check (status in ('in_progress', 'submitted')),
+  score integer,
+  total_questions integer not null,
+  submitted_at timestamptz
+);
+
 -- Row Level Security (RLS)
 alter table public.modules enable row level security;
 alter table public.materials enable row level security;
@@ -77,6 +106,8 @@ alter table public.flashcards enable row level security;
 alter table public.quiz_attempts enable row level security;
 alter table public.flashcard_progress enable row level security;
 alter table public.material_bookmarks enable row level security;
+alter table public.quiz_tokens enable row level security;
+alter table public.quiz_sessions enable row level security;
 
 -- Materi, soal, dan flashcard dapat dibaca oleh user yang login
 create policy "modules_read_auth" on public.modules for select to authenticated using (true);
@@ -93,3 +124,35 @@ create policy "flashcard_progress_own" on public.flashcard_progress
 
 create policy "material_bookmarks_own" on public.material_bookmarks
   for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create policy "quiz_sessions_own" on public.quiz_sessions
+  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Fungsi RPC verifikasi token (SECURITY DEFINER: tidak membocorkan daftar token ke publik)
+create or replace function public.verify_quiz_token(
+  p_package_id text,
+  p_token text
+)
+returns boolean
+language sql
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.quiz_tokens
+    where is_active = true
+      and (expires_at is null or expires_at > now())
+      and (package_id = p_package_id or package_id = 'all')
+      and upper(trim(token)) = upper(trim(p_token))
+  );
+$$;
+
+grant execute on function public.verify_quiz_token(text, text) to anon, authenticated;
+
+-- Token awal (bebas diubah/dinonaktifkan langsung dari Supabase Table Editor tanpa git push)
+insert into public.quiz_tokens (package_id, token, label)
+values
+  ('paket-1', 'APOTEKER-P1', 'Token awal Paket 1 (200 soal Tuntas CBT)'),
+  ('paket-2', 'APOTEKER-P2', 'Token awal Paket 2 (200 soal TO 2 Resep UKAI + Pelengkap)')
+on conflict (token) do nothing;
