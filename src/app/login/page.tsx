@@ -9,15 +9,19 @@ import {
   LogOut,
   Mail,
   Lock,
+  User,
   UserPlus,
   LogIn,
 } from "lucide-react";
 
 type AuthMode = "login" | "register";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function LoginPage() {
   const configured = isSupabaseConfigured();
   const [mode, setMode] = useState<AuthMode>("login");
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -37,11 +41,17 @@ export default function LoginPage() {
     }
 
     let active = true;
-    supabase.auth.getUser().then(({ data }) => {
-      if (!active) return;
-      setUserEmail(data.user?.email ?? null);
-      setCheckingSession(false);
-    });
+    supabase.auth
+      .getUser()
+      .then(({ data }) => {
+        if (!active) return;
+        setUserEmail(data.user?.email ?? null);
+        setCheckingSession(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setCheckingSession(false);
+      });
 
     const {
       data: { subscription },
@@ -63,6 +73,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setFeedback(null);
 
     const supabase = createClient();
@@ -74,9 +85,24 @@ export default function LoginPage() {
       return;
     }
 
-    const cleanEmail = email.trim();
+    const cleanEmail = email.trim().toLowerCase();
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      setFeedback({
+        type: "error",
+        text: "Format email tidak valid. Periksa kembali penulisan email kamu.",
+      });
+      return;
+    }
 
     if (mode === "register") {
+      const cleanName = fullName.trim();
+      if (cleanName.length < 2) {
+        setFeedback({
+          type: "error",
+          text: "Masukkan nama lengkap (minimal 2 karakter) untuk ditampilkan di papan peringkat.",
+        });
+        return;
+      }
       if (password.length < 6) {
         setFeedback({
           type: "error",
@@ -93,14 +119,69 @@ export default function LoginPage() {
       }
 
       setLoading(true);
-      const { data, error } = await supabase.auth.signUp({
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: cleanEmail,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/login`,
+            data: {
+              full_name: cleanName,
+            },
+          },
+        });
+
+        if (error) {
+          setFeedback({
+            type: "error",
+            text: translateAuthError(error.message),
+          });
+          return;
+        }
+
+        // Supabase mengembalikan identities kosong jika email sudah terdaftar saat Confirm Email aktif
+        if (
+          data.user &&
+          Array.isArray(data.user.identities) &&
+          data.user.identities.length === 0
+        ) {
+          setFeedback({
+            type: "error",
+            text: "Email ini sudah terdaftar. Silakan pindah ke tab Masuk.",
+          });
+          return;
+        }
+
+        if (data.session?.user) {
+          setUserEmail(data.session.user.email ?? cleanEmail);
+          setFeedback({
+            type: "success",
+            text: "Akun berhasil dibuat dan kamu sudah masuk.",
+          });
+        } else {
+          setFeedback({
+            type: "success",
+            text: "Akun berhasil dibuat! Cek inbox atau folder spam email kamu untuk verifikasi sebelum masuk.",
+          });
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Gagal terhubung ke server.";
+        setFeedback({
+          type: "error",
+          text: translateAuthError(msg),
+        });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
         password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/login`,
-        },
       });
-      setLoading(false);
 
       if (error) {
         setFeedback({
@@ -110,56 +191,38 @@ export default function LoginPage() {
         return;
       }
 
-      if (data.session?.user) {
-        setUserEmail(data.session.user.email ?? cleanEmail);
-        setFeedback({
-          type: "success",
-          text: "Akun berhasil dibuat dan kamu sudah masuk.",
-        });
-      } else {
-        setFeedback({
-          type: "success",
-          text: "Akun berhasil dibuat! Cek inbox atau folder spam email kamu untuk verifikasi sebelum masuk.",
-        });
-      }
-      return;
-    }
-
-    setLoading(true);
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: cleanEmail,
-      password,
-    });
-    setLoading(false);
-
-    if (error) {
+      setUserEmail(data.user?.email ?? cleanEmail);
+      setFeedback({
+        type: "success",
+        text: "Berhasil masuk! Progres belajarmu siap disinkronkan.",
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Gagal terhubung ke server.";
       setFeedback({
         type: "error",
-        text: translateAuthError(error.message),
+        text: translateAuthError(msg),
       });
-      return;
+    } finally {
+      setLoading(false);
     }
-
-    setUserEmail(data.user?.email ?? cleanEmail);
-    setFeedback({
-      type: "success",
-      text: "Berhasil masuk! Progres belajarmu siap disinkronkan.",
-    });
   };
 
   const handleSignOut = async () => {
     const supabase = createClient();
     if (!supabase) return;
     setLoading(true);
-    await supabase.auth.signOut();
-    setUserEmail(null);
-    setPassword("");
-    setConfirmPassword("");
-    setFeedback({
-      type: "success",
-      text: "Kamu sudah keluar dari akun.",
-    });
-    setLoading(false);
+    try {
+      await supabase.auth.signOut();
+      setUserEmail(null);
+      setPassword("");
+      setConfirmPassword("");
+      setFeedback({
+        type: "success",
+        text: "Kamu sudah keluar dari akun.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (checkingSession) {
@@ -203,7 +266,7 @@ export default function LoginPage() {
             href="/kuis"
             className="rounded-lg bg-emerald-600 px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-emerald-700"
           >
-            Mulai Kuis
+            Ujian CBT
           </Link>
         </div>
 
@@ -245,8 +308,8 @@ export default function LoginPage() {
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           {mode === "login"
-            ? "Masuk dengan email untuk menyimpan progres kuis, flashcard, dan bookmark materi."
-            : "Daftar menggunakan email aktif untuk mulai menyinkronkan progres belajarmu."}
+            ? "Masuk dengan email untuk mengerjakan Ujian CBT dan menyimpan progres belajar."
+            : "Daftar menggunakan email aktif untuk mulai mengerjakan Ujian CBT dan masuk papan peringkat."}
         </p>
       </div>
 
@@ -288,6 +351,31 @@ export default function LoginPage() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {mode === "register" && (
+          <div>
+            <label
+              htmlFor="full-name"
+              className="block text-sm font-medium text-slate-700"
+            >
+              Nama Lengkap
+            </label>
+            <div className="relative mt-1">
+              <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <input
+                id="full-name"
+                type="text"
+                required
+                minLength={2}
+                autoComplete="name"
+                placeholder="Nama untuk papan peringkat"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
+              />
+            </div>
+          </div>
+        )}
+
         <div>
           <label
             htmlFor="email"
@@ -377,7 +465,7 @@ export default function LoginPage() {
 
       {feedback && (
         <div
-          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs leading-relaxed ${
             feedback.type === "success"
               ? "border-emerald-200 bg-emerald-50 text-emerald-900"
               : "border-rose-200 bg-rose-50 text-rose-900"
@@ -427,13 +515,41 @@ function translateAuthError(message: string): string {
     return "Email atau kata sandi salah.";
   }
   if (lower.includes("email not confirmed")) {
-    return "Email belum diverifikasi. Cek inbox atau folder spam email kamu.";
+    return "Email belum diverifikasi. Cek inbox/spam email kamu, atau minta admin mengaktifkan akun di Supabase.";
   }
   if (lower.includes("user already registered")) {
     return "Email ini sudah terdaftar. Silakan pindah ke tab Masuk.";
   }
   if (lower.includes("password should be at least")) {
     return "Kata sandi minimal 6 karakter.";
+  }
+  if (lower.includes("weak password") || lower.includes("known to be weak")) {
+    return "Kata sandi terlalu lemah. Gunakan kombinasi huruf dan angka.";
+  }
+  if (
+    lower.includes("rate limit") ||
+    lower.includes("over_email_send_rate_limit")
+  ) {
+    return "Batas pengiriman email verifikasi Supabase tercapai (paket gratis hanya membatasi beberapa email per jam). Tunggu beberapa menit, atau admin dapat mematikan 'Confirm email' di Supabase → Authentication → Sign In / Providers → Email.";
+  }
+  if (lower.includes("only request this after")) {
+    return "Terlalu cepat mencoba ulang. Tunggu sekitar 60 detik lalu coba lagi.";
+  }
+  if (
+    lower.includes("signup_disabled") ||
+    lower.includes("signups not allowed")
+  ) {
+    return "Pendaftaran akun baru sedang dinonaktifkan di Supabase.";
+  }
+  if (
+    lower.includes("unable to validate email") ||
+    lower.includes("invalid format") ||
+    lower.includes("email address") && lower.includes("invalid")
+  ) {
+    return "Format email tidak valid. Pastikan penulisan email benar (mis. nama@gmail.com).";
+  }
+  if (lower.includes("failed to fetch") || lower.includes("network")) {
+    return "Tidak bisa terhubung ke server. Periksa koneksi internet kamu lalu coba lagi.";
   }
   return `Terjadi kendala: ${message}`;
 }
