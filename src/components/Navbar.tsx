@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Beranda", icon: LayoutDashboard },
   { href: "/materi", label: "Materi", icon: BookOpen },
   { href: "/flashcard", label: "Flashcard", icon: Layers },
-  { href: "/kuis", label: "Kuis Moodle", icon: ClipboardCheck },
+  { href: "/kuis", label: "Ujian CBT", icon: ClipboardCheck },
 ];
 
 export function Navbar() {
@@ -25,7 +25,7 @@ export function Navbar() {
             <p className="text-sm font-bold text-slate-900">
               Modul Ujian Profesi Apoteker
             </p>
-            <p className="text-xs text-slate-500">Materi · Flashcard · Kuis</p>
+            <p className="text-xs text-slate-500">Materi · Flashcard · Ujian CBT</p>
           </div>
         </Link>
 
@@ -52,7 +52,7 @@ export function Navbar() {
             className="ml-1 flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
           >
             <LogIn className="h-4 w-4" />
-            <span className="hidden md:inline">Sinkronisasi</span>
+            <span className="hidden md:inline">Login</span>
           </Link>
         </nav>
       </div>

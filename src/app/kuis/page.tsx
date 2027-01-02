@@ -5,9 +5,9 @@ export default function KuisPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Ujian CBT Ala Moodle</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Ujian CBT</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Pilih paket 200 soal, masukkan token akses dari pengawas/Supabase, lalu kerjakan dengan timer terkunci dan navigasi lengkap.
+          Login dengan akunmu, pilih paket 200 soal, dan masukkan token akses untuk mulai mengerjakan. Maksimal 1 percobaan per akun untuk setiap paket.
         </p>
       </div>
       <QuizRunner modules={MODULES} questions={QUESTIONS} />

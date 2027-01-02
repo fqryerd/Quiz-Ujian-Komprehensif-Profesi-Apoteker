@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, Database, Layers } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, Layers, LogIn } from "lucide-react";
 import { FLASHCARDS, MATERIALS, MODULES, QUESTIONS } from "@/lib/sample-data";
 
 export default function HomePage() {
@@ -22,8 +22,8 @@ export default function HomePage() {
     },
     {
       href: "/kuis",
-      title: "Kuis Ala Moodle",
-      desc: "Dilengkapi timer, panel navigasi nomor soal, tandai ragu-ragu, skor, dan pembahasan.",
+      title: "Ujian CBT",
+      desc: "2 paket ujian (200 soal/paket) dengan token akses, timer terkunci, navigasi soal, dan pembahasan.",
       count: `${QUESTIONS.length} soal`,
       icon: ClipboardCheck,
       accent: "text-emerald-700 bg-emerald-50",
@@ -33,17 +33,11 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Kerangka Proyek Siap Diisi
-        </span>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           Modul Ujian Profesi Apoteker
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-          Struktur aplikasi Next.js + Tailwind CSS + Supabase sudah siap digunakan.
-          Saat kamu mengirim materi, konten akan langsung dimasukkan ke bagian{" "}
-          <strong>Materi</strong>, <strong>Flashcard</strong>, dan{" "}
-          <strong>Kuis Ala Moodle</strong>.
+          Platform belajar terpadu untuk persiapan ujian komprehensif dan UKOMNAS profesi apoteker.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-600">
@@ -86,26 +80,23 @@ export default function HomePage() {
 
       <section className="flex flex-col items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-            <Database className="h-5 w-5" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+            <LogIn className="h-5 w-5" />
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900">
-              Sinkronisasi Progres Supabase
+              Akses Ujian CBT Memerlukan Login
             </h3>
             <p className="mt-0.5 text-xs text-slate-600">
-              Skema tabel dan RLS tersedia di <code>supabase/schema.sql</code>. Isi{" "}
-              <code>NEXT_PUBLIC_SUPABASE_URL</code> dan{" "}
-              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> di file <code>.env.local</code>{" "}
-              ketika siap mengaktifkan sinkronisasi lintas perangkat.
+              Masuk dengan akun email kamu untuk mengerjakan ujian (1 percobaan per akun untuk setiap paket soal) dan menyimpan progres belajar.
             </p>
           </div>
         </div>
         <Link
           href="/login"
-          className="shrink-0 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+          className="shrink-0 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
         >
-          Kelola Sinkronisasi
+          Login
         </Link>
       </section>
     </div>

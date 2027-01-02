@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Modul Ujian Profesi Apoteker",
   description:
-    "Platform belajar terpadu berisi materi, flashcard interaktif, dan simulasi kuis ala Moodle untuk persiapan ujian profesi apoteker.",
+    "Platform belajar terpadu berisi materi, flashcard interaktif, dan simulasi ujian CBT untuk persiapan ujian profesi apoteker.",
 };
 
 export default function RootLayout({
@@ -21,7 +21,7 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="border-t border-slate-200 bg-white py-5 text-center text-sm text-slate-500">
-          Modul Ujian Profesi Apoteker · Kerangka Proyek Siap Diisi Materi
+          Modul Ujian Profesi Apoteker · Materi, Flashcard &amp; Ujian CBT
         </footer>
       </body>
     </html>

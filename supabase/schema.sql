@@ -98,6 +98,11 @@ create table if not exists public.quiz_sessions (
   submitted_at timestamptz
 );
 
+-- Maksimal 1 percobaan selesai per akun per paket
+create unique index if not exists quiz_sessions_one_submitted_per_user_pkg
+  on public.quiz_sessions (user_id, package_id)
+  where status = 'submitted';
+
 -- Row Level Security (RLS)
 alter table public.modules enable row level security;
 alter table public.materials enable row level security;

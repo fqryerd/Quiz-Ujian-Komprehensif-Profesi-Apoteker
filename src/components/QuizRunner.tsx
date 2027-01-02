@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -11,6 +12,7 @@ import {
   Flag,
   KeyRound,
   Lock,
+  LogIn,
   Play,
   ShieldCheck,
   X,
@@ -84,6 +86,9 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
   const [zoomImage, setZoomImage] = useState<string | null>(null);
   const [saveLabel, setSaveLabel] = useState<string>("Tersimpan otomatis");
   const [userId, setUserId] = useState<string | null>(null);
+  const [completedPackages, setCompletedPackages] = useState<
+    Record<string, { score: number; totalQuestions: number }>
+  >({});
 
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -128,6 +133,23 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
         setUserId(uid);
 
         if (uid) {
+          const { data: submittedSessions } = await supabase
+            .from("quiz_sessions")
+            .select("package_id, score, total_questions")
+            .eq("user_id", uid)
+            .eq("status", "submitted");
+
+          if (submittedSessions && active) {
+            const doneMap: Record<string, { score: number; totalQuestions: number }> = {};
+            for (const row of submittedSessions) {
+              doneMap[row.package_id] = {
+                score: row.score ?? 0,
+                totalQuestions: row.total_questions ?? 200,
+              };
+            }
+            setCompletedPackages(doneMap);
+          }
+
           const { data: remoteSessions } = await supabase
             .from("quiz_sessions")
             .select("*")
@@ -252,6 +274,13 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
       (acc, q) => acc + (session.answers[q.id] === q.correctKey ? 1 : 0),
       0
     );
+    setCompletedPackages((prev) => ({
+      ...prev,
+      [session.packageId]: {
+        score: totalScore,
+        totalQuestions: packageQuestions.length,
+      },
+    }));
     const flaggedIds = Object.keys(session.flagged).filter((k) => session.flagged[k]);
     const elapsedSeconds = Math.min(
       session.durationSeconds,
@@ -313,6 +342,16 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
     e.preventDefault();
     setTokenError(null);
 
+    if (!userId) {
+      setTokenError("Silakan login terlebih dahulu sebelum mengerjakan ujian.");
+      return;
+    }
+
+    if (completedPackages[selectedPkgId]) {
+      setTokenError("Kamu sudah menyelesaikan paket ini (maksimal 1 percobaan per akun/paket).");
+      return;
+    }
+
     const cleanToken = tokenInput.trim();
     if (!cleanToken) {
       setTokenError("Masukkan token akses terlebih dahulu.");
@@ -324,6 +363,27 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
       setTokenError(
         "Supabase belum terhubung. Pastikan NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY sudah dipasang."
       );
+      return;
+    }
+
+    const { data: existingSubmitted } = await supabase
+      .from("quiz_sessions")
+      .select("id, score, total_questions")
+      .eq("user_id", userId)
+      .eq("package_id", selectedPkgId)
+      .eq("status", "submitted")
+      .limit(1);
+
+    if (existingSubmitted && existingSubmitted.length > 0) {
+      const row = existingSubmitted[0];
+      setCompletedPackages((prev) => ({
+        ...prev,
+        [selectedPkgId]: {
+          score: row.score ?? 0,
+          totalQuestions: row.total_questions ?? 200,
+        },
+      }));
+      setTokenError("Kamu sudah menyelesaikan paket ini (maksimal 1 percobaan per akun/paket).");
       return;
     }
 
@@ -484,6 +544,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
         <div className="grid gap-4 md:grid-cols-2">
           {QUIZ_PACKAGES.map((pkg) => {
             const isSelected = selectedPkgId === pkg.id;
+            const doneInfo = completedPackages[pkg.id];
             return (
               <button
                 key={pkg.id}
@@ -505,15 +566,21 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
                     </p>
                     <h2 className="mt-1 text-lg font-bold text-slate-900">{pkg.title}</h2>
                   </div>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      isSelected
-                        ? "bg-emerald-600 text-white"
-                        : "bg-slate-100 text-slate-600"
-                    }`}
-                  >
-                    {isSelected ? "Dipilih" : "Pilih"}
-                  </span>
+                  {doneInfo ? (
+                    <span className="shrink-0 rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-white">
+                      Selesai ({doneInfo.score}/{doneInfo.totalQuestions})
+                    </span>
+                  ) : (
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        isSelected
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {isSelected ? "Dipilih" : "Pilih"}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {pkg.description}
@@ -579,6 +646,45 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
               </div>
             </div>
 
+            {!userId ? (
+              <div className="flex flex-col justify-between space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-5">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm font-bold text-amber-900">
+                    <LogIn className="h-4 w-4" />
+                    Login Diperlukan
+                  </div>
+                  <p className="text-xs leading-relaxed text-amber-800">
+                    Soal ujian hanya dapat dikerjakan setelah kamu masuk dengan akun email.
+                    Setiap akun mendapat <strong>1 kali percobaan</strong> untuk masing-masing paket soal.
+                  </p>
+                </div>
+                <Link
+                  href="/login"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                >
+                  <LogIn className="h-4 w-4" />
+                  Login untuk Mengerjakan
+                </Link>
+              </div>
+            ) : completedPackages[selectedPkg.id] ? (
+              <div className="flex flex-col justify-between space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    Paket Sudah Dikerjakan
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    Akun kamu sudah menyelesaikan{" "}
+                    <strong>{selectedPkg.title}</strong> dengan skor{" "}
+                    <strong>
+                      {completedPackages[selectedPkg.id].score} /{" "}
+                      {completedPackages[selectedPkg.id].totalQuestions}
+                    </strong>
+                    . Batas pengerjaan adalah 1 percobaan per akun untuk setiap paket.
+                  </p>
+                </div>
+              </div>
+            ) : (
             <form
               onSubmit={handleStartWithToken}
               className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-5"
@@ -637,6 +743,7 @@ export function QuizRunner({ modules, questions }: QuizRunnerProps) {
                 </p>
               )}
             </form>
+            )}
           </div>
         </div>
       </div>
